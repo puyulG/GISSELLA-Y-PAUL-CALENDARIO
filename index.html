@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211038">
+<title>Borahae, Gissella y Sol de Jimina de Mike · Calendario de Adviento</title>
+<style>
+:root{color-scheme:dark;--ink:#f9efff;--muted:#dac5ed;--glow:#edb8ff;--stage:#190d29}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 32%,#341954,transparent 65%),#100819;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+h1,h2,p{margin:0}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:2.3rem 1rem 3.25rem;background:radial-gradient(ellipse at 50% 18%,#773daa70,transparent 55%),linear-gradient(125deg,#311447,#160a28 60%,#37124b);border-bottom:1px solid #b56ed362}
+.hero::before{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(circle,#e4bbfd 1px,transparent 2px) 14px 12px/91px 69px,radial-gradient(circle,#ee8dff 1px,transparent 2px) 29px 5px/137px 111px;opacity:.4}
+.stage{display:grid;place-items:center;width:7.4rem;aspect-ratio:1;margin:0 auto 1.1rem;border-radius:50%;border:1px solid #edb8ff85;background:repeating-radial-gradient(circle,#c591f921 0 1px,transparent 2px 7px),#241138;box-shadow:0 0 2.75rem #c47df26b,inset 0 0 1.3rem #b879f35c;transform:rotate(-9deg)}
+
+h1{font-size:clamp(2.45rem,8.6vw,6rem);font-weight:850;line-height:.98;letter-spacing:-.075em;margin:.65rem 0 1rem;text-wrap:balance}
+.hero p:last-child{color:var(--muted)}
+main{width:min(57rem,calc(100% - 2rem));margin:0 auto;padding:1.85rem 0 2.4rem}
+.board-title{display:flex;gap:.45rem 1.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem}
+h2{font-size:1.35rem;line-height:1.2}
+#progress{color:var(--muted);font-weight:650;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.door{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:6.4rem;display:grid;place-content:center;justify-items:center;gap:.25rem;border:1px solid #a673ca60;border-radius:.85rem;background:linear-gradient(145deg,#422266,#251338);color:var(--ink);cursor:pointer;padding:.65rem .2rem;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.door:nth-child(3n){background:linear-gradient(145deg,#4a205f,#291238)}
+.door:nth-child(3n + 1){background:linear-gradient(145deg,#462b75,#251743)}
+.door::before{content:"";position:absolute;z-index:-1;width:6rem;aspect-ratio:1;top:-3.2rem;right:-2.4rem;border-radius:50%;background:repeating-radial-gradient(circle,#e6c0ff35 0 1px,transparent 2px 6px);pointer-events:none}
+.door:hover{transform:translateY(-3px);box-shadow:0 .35rem 1.25rem #be7af253;border-color:#efbaff}
+:focus-visible{outline:3px solid #f8c8ff;outline-offset:3px}
+.number{font-size:clamp(1.4rem,4vw,2.4rem);line-height:1;font-weight:820;letter-spacing:-.06em}
+.icon{font-size:.92rem;line-height:1.35;color:#f7caff}
+.door.opened{background:linear-gradient(140deg,#5d2c92,#321a52)}
+.door.christmas{background:linear-gradient(140deg,#753fac,#42145e);border-color:#eab5f6}
+.door.today{background:linear-gradient(140deg,#edb3ff,#ac78ff);color:#24103a;border-color:#f6d7ff;box-shadow:0 0 1rem #ba76f75c}
+.today .icon{color:#24103a}
+footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
+.korean-dedication{max-width:34rem;margin:.85rem auto 0;color:#f3ceff;font-size:1rem;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+dialog{width:min(29rem,calc(100% - 2rem));border:1px solid #dba0f7;border-radius:1rem;background:#291340;color:var(--ink);text-align:center;padding:2rem;box-shadow:0 1.5rem 5rem #090411a0}
+dialog::backdrop{background:#0c0515c9}
+dialog .star{color:var(--glow);font-size:2.15rem;line-height:1;margin-bottom:.85rem}
+dialog h2{margin:.6rem 0 .8rem;font-size:1.85rem}
+#date{color:var(--glow);font-weight:700;font-size:.9rem}
+.close{margin-top:1.25rem;border:0;border-radius:.5rem;padding:.7rem 1.15rem;background:#e3b5fa;color:#1c092d;font:inherit;font-weight:750;cursor:pointer}
+@media(max-width:480px){.hero{padding:1.8rem .8rem 2.4rem}.stage{width:5.5rem}.grid{gap:.42rem}.door{min-height:4.45rem;border-radius:.65rem}main{width:calc(100% - 1.2rem)}}
+.hero-pet-name{display:block;margin-top:.65rem;color:#ffe497;font-size:.36em;letter-spacing:-.02em;line-height:1.2}
+.hero .signature{font-weight:700;color:#f1c1ff;margin-top:.65rem}
+#personal-message{margin:.1rem 0 .9rem;padding:.7rem .9rem;border-radius:.7rem;background:#e5bdff;color:#301646;font-weight:700}
+.gift-details{display:grid;gap:.7rem;margin-top:1.2rem;text-align:left}
+.gift-details[hidden]{display:none}
+.gift-option{--paper:#62243f;--shade:#351629;--foil:#fbd796;border:1px solid #e4b9709e;border-radius:.85rem;background:#20102f;box-shadow:0 .25rem .7rem #10051d55}
+.gift-option--violet{--paper:#613985;--shade:#311a4a;--foil:#efc3ff}
+.gift-option--rose{--paper:#88445d;--shade:#49223e;--foil:#ffcfda}
+.gift-option--pine{--paper:#245d4e;--shade:#163831;--foil:#ffe1a1}
+.gift-toggle{position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;width:100%;min-height:3.75rem;padding:.5rem .75rem;border:0;border-radius:.78rem;background:radial-gradient(circle at 84% 19%,#fff1ca7d 1px,transparent 2px) 0 0/29px 24px,linear-gradient(135deg,var(--paper),var(--shade));color:#fff8ed;font:inherit;font-weight:750;text-align:left;cursor:pointer}
+.gift-toggle[aria-expanded="true"]{border-radius:.78rem .78rem 0 0}
+.gift-toggle:hover,.gift-toggle[aria-expanded="true"]{box-shadow:inset 0 0 0 1px var(--foil)}
+.gift-toggle::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffedc843 50%,transparent 65%);transform:translateX(-105%)}
+.gift-toggle::after{content:"+";position:absolute;right:.75rem;top:50%;translate:0 -50%;display:grid;place-items:center;width:1.6rem;height:1.6rem;border:1px solid var(--foil);border-radius:50%;color:var(--foil);background:var(--shade);font-size:1.12rem;line-height:1}
+.gift-toggle[aria-expanded="true"]::after{content:"−"}
+.gift-decoration{display:grid;place-items:center;width:3.25rem;aspect-ratio:1;font-size:1.45rem;line-height:1}
+.gift-decoration img{width:2.75rem;height:2.75rem;object-fit:contain}
+#curiosity-mascot{color:#f7eaff;font-size:.875rem;font-weight:850}
+#curiosity-mascot img{display:block}
+.verse-fruits{white-space:nowrap;font-size:1.05rem;letter-spacing:-.18em;padding-right:.16em}
+.gift-option-content{padding:.8rem 1rem;border-top:1px solid var(--foil)}
+#gift-beauty-title{margin:0 0 .35rem;color:#ffcfda;font-size:1rem}
+@media(prefers-reduced-motion:no-preference){
+  .gift-toggle[aria-expanded="true"]::before{animation:gift-shine .65s ease-out}
+  .gift-toggle[aria-expanded="true"] .gift-decoration{animation:gift-chime .5s ease-out}
+}
+@keyframes gift-shine{to{transform:translateX(105%)}}
+@keyframes gift-chime{30%{transform:rotate(-11deg)}65%{transform:rotate(8deg)}}
+.gift-details a{color:#f2c3ff;text-underline-offset:.2em}
+.gift-details p + p{margin-top:.35rem}
+.gift-pet{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:.65rem .85rem;border:1px solid #e4a3f8;border-radius:.75rem;background:linear-gradient(120deg,#e2b6fa,#bf9bf5);color:#291342;font:inherit;text-align:left;cursor:pointer}
+.gift-pet:hover{background:#ecd0fc}
+.gift-sol{flex:0 0 5.25rem;width:5.25rem;height:5.25rem;object-fit:contain;border-radius:.65rem;background:radial-gradient(ellipse,#fff7e8,#f5dcff);transform-origin:50% 85%}
+.hero .stage{width:clamp(7.5rem,21vw,11rem);transform:none;background:radial-gradient(circle at 49% 45%,#f8d697,#c287d5 70%);margin-bottom:1.25rem}
+.sol-portrait{display:block;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 .3rem .3rem #32134a60)}
+@media(prefers-reduced-motion:no-preference){
+  .gift-pet:hover .gift-sol{animation:pet-hop .7s ease-in-out}
+}
+@keyframes pet-hop{25%,65%{transform:translateY(-.48rem) rotate(-5deg)}45%,85%{transform:scale(1.07,.92)}}
+dialog{max-height:calc(100% - 2rem);overflow:auto}
+@media(max-width:480px){dialog{padding:1.15rem}}
+#sparkles{position:fixed;z-index:2;inset:0;pointer-events:none}
+#sparkles:popover-open{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent}
+.spark{position:absolute;left:50%;top:50%;color:#efb8ff;font-size:1.3rem;opacity:0;animation:scatter .95s var(--delay) ease-out both}
+@keyframes scatter{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}20%{opacity:1}75%{opacity:.75}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(120deg) scale(.65)}}
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.07}}
+@keyframes glow{50%{opacity:.85;scale:1.035}}
+@media(prefers-reduced-motion:no-preference){
+  .hero::before{animation:glow 2s ease-in-out 2}
+  .stage{animation:pulse 1.35s ease-in-out 3}
+  .hero h1,.hero p{animation:rise .65s ease-out both}
+  .hero .signature{animation-delay:.15s}
+  .door{animation:rise .42s ease-out both;animation-delay:calc(var(--position) * 22ms)}
+  .door.today .icon{animation:pulse .9s ease-in-out 3}
+  dialog[open]{animation:rise .32s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}.spark{animation:none}}
+.grid{gap:clamp(.4rem,1.2vw,.85rem)}
+.door,.door:nth-child(n){min-height:0;aspect-ratio:1.03;display:grid;place-items:center;gap:0;padding:.45rem;background:linear-gradient(90deg,transparent 44%,#f8ce8152 44% 56%,transparent 56%),radial-gradient(ellipse at 50% 40%,var(--festive-wrapping,var(--wrapping-color,#643881)),#2c1547 82%);border-color:#eac78b9c}
+.door::before{inset:0;width:auto;aspect-ratio:auto;border-radius:0;background:radial-gradient(circle,#fff3db 1px,transparent 1.7px) 2px 6px/31px 28px,radial-gradient(circle,#ffe7b4 1px,transparent 1.6px) 15px 19px/43px 39px;opacity:.42}
+.gift-bow{position:absolute;z-index:1;top:.36rem;left:50%;width:.45rem;height:.45rem;translate:-50% 0;border-radius:50%;background:#ffe4a5;box-shadow:0 0 .4rem #ffe1a28c;pointer-events:none}
+.gift-bow::before,.gift-bow::after{content:"";position:absolute;top:-.12rem;width:.64rem;height:.42rem;border:2px solid #ffe4a5;border-radius:65% 48% 55% 48%;rotate:26deg;right:75%}
+.gift-bow::after{right:auto;left:75%;rotate:-26deg}
+.gift-flakes{position:absolute;inset:auto .43rem .36rem;display:flex;justify-content:space-between;pointer-events:none;color:#ffe9bc;font-size:.87rem;line-height:1;text-shadow:0 0 .4rem #28103a}
+.door.christmas .gift-flakes{color:#fff5db}
+
+.door::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 32%,#f8e6ff48 49%,transparent 65%);transform:translateX(-105%);pointer-events:none}
+.door.today,.door.christmas{border-color:#f1bfff;box-shadow:0 0 .9rem #ca8cf17a}
+.door.opened{border-color:#daa6f5}
+.door .number{display:grid;place-items:center;width:clamp(2.5rem,6vw,4rem);aspect-ratio:1;border:1px solid #ffdf9d9e;border-radius:50%;background:#241034ed;color:#fff3d5;font-size:clamp(1.3rem,4vw,2.35rem);letter-spacing:-.04em;box-shadow:0 .15rem .5rem #19092466}
+.door .icon{position:absolute;top:.38rem;right:.38rem;z-index:1;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#211035;color:#fff4ff;font-size:.74rem}
+.door.today .number{background:#f3c9ff;color:#2b123e}
+#gift-character{display:grid;place-items:center;min-height:6rem;margin:0 0 .6rem;color:#ffe8ff;font-size:2.4rem}
+#gift-character[hidden]{display:none}
+#gift-character img{width:6.5rem;height:6rem;object-fit:contain;filter:drop-shadow(0 .22rem .2rem #150725a0)}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .door,.door:nth-child(n){aspect-ratio:1.05}
+}
+@media(prefers-reduced-motion:no-preference){
+  .door:hover .gift-bow,.door:focus-visible .gift-bow{animation:bounce .46s ease-out}
+  .door:hover::after,.door:focus-visible::after{transform:translateX(105%);transition:transform .58s ease-out}
+}
+@keyframes bounce{40%{transform:translateY(-7px) rotate(-7deg) scale(1.05)}75%{transform:translateY(1px) rotate(4deg)}}
+.snowfall{position:fixed;z-index:3;inset:0;overflow:hidden;pointer-events:none}
+.snowfall span{position:absolute;inset:0;background-repeat:repeat;animation:snow-drift var(--duration) linear infinite;background-size:var(--tile-width) var(--tile-height)}
+.snowfall span:nth-child(1){--tile-width:237px;--tile-height:311px;--duration:22s;opacity:.59;background-image:radial-gradient(circle at 19px 55px,#fff 1.5px,transparent 2.5px),radial-gradient(circle at 159px 211px,#f8e4ff 1.4px,transparent 2.6px),radial-gradient(circle at 103px 142px,#fff7ff 1px,transparent 2px)}
+.snowfall span:nth-child(2){--tile-width:347px;--tile-height:397px;--duration:15s;opacity:.52;animation-name:snow-drift-left;background-image:radial-gradient(circle at 55px 152px,#fff 2px,transparent 3.2px),radial-gradient(circle at 281px 333px,#f8e4ff 2px,transparent 3.3px),radial-gradient(circle at 176px 53px,#fff8ef 1.5px,transparent 2.7px)}
+.snowfall span:nth-child(3){--tile-width:179px;--tile-height:193px;--duration:32s;opacity:.45;background-image:radial-gradient(circle at 52px 23px,#fff 1px,transparent 1.7px),radial-gradient(circle at 129px 118px,#f4dcff .8px,transparent 1.6px)}
+@keyframes snow-drift{to{background-position:var(--tile-width) calc(var(--tile-height) * 3)}}
+@keyframes snow-drift-left{to{background-position:calc(var(--tile-width) * -1) calc(var(--tile-height) * 3)}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+.holiday-lights{position:absolute;z-index:-1;inset:0 0 auto;display:flex;justify-content:space-around;height:2rem;border-top:2px solid #e8bd7e66;pointer-events:none}
+.holiday-lights span{width:.49rem;height:.8rem;border-radius:0 0 65% 65%;background:var(--light,#ffe3a0);box-shadow:0 0 .65rem var(--light,#ffe3a0);transform-origin:50% 0}
+.holiday-lights span:nth-child(even){--light:#e7a8ff;--light-delay:-.95s}
+.holiday-lights span:nth-child(3n){--light:#ff99a8;--light-delay:-1.4s}
+.holiday-lights span:nth-child(5n){--light:#99e6cd;--light-delay:-.45s}
+.gift-pet{position:relative;isolation:isolate}
+.sol-heart{position:absolute;z-index:1;top:28%;left:calc(50% + 2rem);font-size:1.65rem;color:#7516a0;line-height:1;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+  .holiday-lights span{animation:light-twinkle 1.65s var(--light-delay,0s) ease-in-out 3 both}
+  .gift-opening[open]::before,.gift-opening[open]::after{content:"";position:absolute;z-index:4;inset:0 auto 0 0;width:50%;pointer-events:none;background:repeating-linear-gradient(135deg,#ecc9860f 0 2px,transparent 2px 14px),linear-gradient(90deg,#582d73 0 92%,#fed69c 92% 100%);animation:unwrap-left .65s cubic-bezier(.3,0,.3,1) both}
+  .gift-opening[open]::after{inset:0 0 0 auto;background:repeating-linear-gradient(45deg,#ecc9860f 0 2px,transparent 2px 14px),linear-gradient(90deg,#fed69c 0 8%,#582d73 8% 100%);animation-name:unwrap-right}
+  .gift-opening[open] #gift-character:not([hidden]){animation:character-arrival .55s .14s ease-out both}
+  .gift-option-content:not([hidden]){animation:page-unfold .24s ease-out both;transform-origin:top}
+  .gift-pet[aria-expanded="true"] .sol-heart{animation:sol-heart-rise .85s ease-out both}
+  #personal-message:not([hidden]){animation:page-unfold .36s ease-out both;transform-origin:top}
+}
+@keyframes light-twinkle{0%,100%{opacity:.8;transform:rotate(-8deg)}50%{opacity:1;transform:rotate(8deg) scale(1.15);box-shadow:0 0 1.1rem var(--light,#ffe3a0)}}
+@keyframes unwrap-left{0%,13%{transform:translateX(0)}100%{transform:translateX(-102%);opacity:0;visibility:hidden}}
+@keyframes unwrap-right{0%,13%{transform:translateX(0)}100%{transform:translateX(102%);opacity:0;visibility:hidden}}
+@keyframes character-arrival{from{opacity:0;transform:translateY(.55rem) scale(.86)}72%{opacity:1;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
+@keyframes page-unfold{from{opacity:0;transform:translateY(-.25rem) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sol-heart-rise{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:translate(.25rem,-.5rem) rotate(10deg)}100%{opacity:0;transform:translate(.85rem,-2.7rem) rotate(20deg) scale(1.2)}}
+.tree-card{display:grid;grid-template-columns:minmax(0,1fr) 14rem;align-items:center;gap:.75rem;margin-top:1.4rem;padding:1.15rem 1.45rem;border:1px solid #d4a4ed75;border-radius:1rem;background:radial-gradient(ellipse at 80% 65%,#6a3b876b,transparent 64%),#25133a}
+.tree-copy p{margin-top:.55rem;color:var(--muted)}
+.tree-scene{position:relative;display:grid;justify-items:center;padding-bottom:1.1rem}
+.tree-scene::after{content:"";position:absolute;bottom:.25rem;width:1.25rem;height:1.45rem;border-radius:.15rem;background:#a8675b}
+.tree-star{position:relative;z-index:2;display:grid;place-items:center;width:2.65rem;height:2.65rem;margin-bottom:-.4rem;border:1px solid #ffe2a3;border-radius:50%;background:#492862;color:#ffe6a5;box-shadow:0 0 .8rem #ffdb9473;font:inherit;font-size:1.45rem;cursor:pointer}
+.tree-star:hover,.tree-star:focus-visible{background:#6b377e}
+.tree-foliage{position:relative;z-index:1;display:grid;align-items:end;width:11.85rem;height:9rem;padding:0 .65rem .55rem;clip-path:polygon(50% 0,67% 28%,61% 28%,80% 55%,72% 55%,99% 100%,1% 100%,28% 55%,20% 55%,39% 28%,33% 28%);background:repeating-linear-gradient(18deg,#ffdc8c38 0 2px,transparent 2px 29px),linear-gradient(110deg,#234f45,#396b63 50%,#204837)}
+#tree-lights{display:grid;align-content:space-between;height:6.8rem;padding-bottom:.25rem}
+.tree-row{display:flex;justify-content:center;gap:.38rem}
+.tree-light{display:block;width:.46rem;height:.46rem;border-radius:50%;background:#142d32;border:1px solid #cde3dd67}
+.tree-light[data-lit]{background:var(--bulb);border-color:#fff7dd;box-shadow:0 0 .5rem var(--bulb)}
+@media(max-width:560px){.tree-card{grid-template-columns:1fr;text-align:center}.tree-copy p{max-width:27ch;margin:.5rem auto .25rem}}
+.door.eve,.door.christmas{--festive-wrapping:#96603b;border-color:#ffda9c}
+.door.christmas{--festive-wrapping:#8d467f;box-shadow:0 0 1.1rem #f9c37475}
+.door.eve .number,.door.christmas .number{border-color:#ffe2a1;color:#ffe2a1}
+.holiday-gift{margin-top:1rem;padding:1.05rem;border:1px solid #e9be817a;border-radius:.9rem;background:radial-gradient(ellipse at top,#7f493c,#361e44 75%);color:#fff6e9}
+.holiday-christmas{background:radial-gradient(ellipse at top,#7e4a82,#351b51 74%)}
+.holiday-action{padding:.6rem .85rem;border:1px solid #ffe4a6;border-radius:.6rem;background:#ffe2a5;color:#30203e;font:inherit;font-weight:800;cursor:pointer}
+.holiday-action:hover{background:#fff1ce}
+.holiday-action:disabled{opacity:.9;cursor:default}
+.holiday-message{margin-top:.85rem;text-align:left}
+.holiday-message h3{margin:0 0 .45rem;font-size:1.2rem}
+.holiday-message p + p{margin-top:.65rem}
+.eve-candle{position:relative;margin:1.35rem auto .65rem;width:1.35rem;height:2.7rem;border-radius:.28rem;background:linear-gradient(90deg,#e5a4aa,#fff0d2,#c67c88);box-shadow:0 .26rem .55rem #24142f85}
+.eve-candle::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:.38rem;background:#432a40}
+.candle-flame{position:absolute;left:50%;bottom:calc(100% + .23rem);width:.72rem;height:1.05rem;translate:-50% 0;border-radius:65% 40% 70% 65%;background:radial-gradient(ellipse at 42% 75%,#fffac6 18%,#ffd36d 47%,#f68b44 85%);box-shadow:0 0 1rem .35rem #ffb44e91;opacity:0}
+.holiday-eve[data-revealed] .candle-flame{opacity:1}
+.christmas-envelope{position:relative;display:grid;place-items:center;width:4.2rem;height:2.85rem;margin:.15rem auto .7rem;border:1px solid #ffe1a5;border-radius:.45rem;background:linear-gradient(30deg,#bc89dc 48%,transparent 49%),linear-gradient(-29deg,#aa72cd 49%,#f5d18d 50%);color:#592969}
+.christmas-envelope span{padding:0 .32rem;border-radius:50%;background:#ffe8aa}
+.christmas-letter{padding:1rem;border-radius:.7rem;background:#fff1d8;color:#42264c}
+.christmas-letter img{display:block;width:5rem;height:5rem;object-fit:contain;margin:0 auto .55rem}
+@media(prefers-reduced-motion:no-preference){
+  .holiday-eve[data-revealed] .candle-flame{animation:candle-flicker .8s ease-in-out 5 alternate}
+  .holiday-christmas[data-revealed] .christmas-envelope{animation:pet-hop .65s ease-out}
+  .holiday-message:not([hidden]){animation:page-unfold .45s ease-out both}
+}
+@keyframes candle-flicker{to{transform:rotate(7deg) scale(.9,1.08);box-shadow:0 0 1.25rem .42rem #ffba5391}}
+</style>
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"><span></span><span></span><span></span></div>
+<header class="hero">
+<div class="holiday-lights" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="stage">
+  <img class="sol-portrait" src="sol-retrato.png" alt="Retrato de Sol, una perrita negra con marcas color café dorado" width="1254" height="1254">
+</div>
+<h1>Borahae, Gissella <span class="hero-pet-name">y Sol de Jimina de Mike</span></h1>
+<p>Hice este calendario para acompañarte hasta Navidad, un día a la vez.</p>
+<p class="signature">De parte de Kevin <span aria-hidden="true">💜</span></p>
+</header>
+<main>
+<div class="board-title">
+<h2 id="calendar-title">Del 1 al 25 de diciembre</h2>
+<p id="progress" aria-live="polite"></p>
+</div>
+<section class="grid" id="calendar" aria-labelledby="calendar-title"></section>
+<section class="tree-card" aria-labelledby="tree-title">
+  <div class="tree-copy">
+    <h2 id="tree-title">El arbolito de Giss</h2>
+    <p>Cada regalo que abras encenderá una luz. Toca la estrella para verlas bailar.</p>
+  </div>
+  <div class="tree-scene">
+    <button type="button" class="tree-star" aria-label="Hacer brillar el árbol">✦</button>
+    <div class="tree-foliage" aria-hidden="true"><div id="tree-lights"></div></div>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="korean-dedication" lang="ko">네가 완전히 자유롭길 바라. 온 세상이 네 앞에 펼쳐져 있어도, 언제나 내 곁에 머물기로 마음먹었으면 좋겠어.</p>
+</footer>
+<div id="sparkles" aria-hidden="true"></div>
+<dialog id="gift-dialog" aria-labelledby="surprise-title" aria-describedby="surprise">
+<div class="star" aria-hidden="true">✦</div>
+<p id="date"></p>
+<h2 id="surprise-title" tabindex="-1" autofocus></h2>
+<div id="gift-character" hidden></div>
+<p id="surprise"></p>
+<section id="nochebuena-gift" class="holiday-gift holiday-eve" aria-label="Sorpresa de Nochebuena" hidden>
+  <div class="eve-candle" aria-hidden="true"><span class="candle-flame"></span></div>
+  <button class="holiday-action" type="button" aria-controls="eve-dedication" aria-expanded="false">Encender la velita</button>
+  <div id="eve-dedication" class="holiday-message" hidden>
+    <h3>Una velita de tu Sol</h3>
+    <p>Hola, Giss. Soy Sol. Si esta noche pides un deseo al ver la velita, pide algo bonito para ti. Yo ya pedí el mío: que cuando se acabe la cena me hagas un huequito a tu lado. Mejor si me rascas detrás de la oreja.</p>
+    <p>Feliz Nochebuena, Giss. Te mando un lengüetazo. 🐾</p>
+  </div>
+</section>
+<section id="navidad-gift" class="holiday-gift holiday-christmas" aria-label="Sorpresa de Navidad" hidden>
+  <div class="christmas-envelope" aria-hidden="true"><span>✦</span></div>
+  <button class="holiday-action" type="button" aria-controls="christmas-letter" aria-expanded="false">Abrir mi carta de Navidad</button>
+  <div id="christmas-letter" class="holiday-message christmas-letter" hidden>
+    <img src="sol-retrato.png" alt="Sol" width="1254" height="1254">
+    <h3>Mi carta de Navidad para ti</h3>
+    <p>¡Feliz Navidad, Giss! Soy Sol. Kevin me ayudó con las teclas porque, cuando intenté escribir con la patita, salieron cinco letras a la vez.</p>
+    <p>Hoy tengo un plan. Tú y Kevin ponen «Motor y Motivo» y bailan un poquito. Yo vigilo desde mi rincón y, si se les cae algo rico, hago como que no vi nada… hasta que miren para otro lado.</p>
+    <p>Cuando acabe la música, ¿nos quedamos un ratito juntas? Mi lugar favorito en Navidad es el mismo de siempre: cerquita de ti.</p>
+    <p><strong>Con amor y una huellita, tu Sol. 🐾💜</strong></p>
+  </div>
+</section>
+<div class="gift-details" id="gift-details" hidden>
+  <button type="button" id="gift-pet" class="gift-pet" aria-label="Pedirle a Sol un mensaje" aria-controls="personal-message" aria-expanded="false">
+    <img class="gift-sol" src="sol-retrato.png" alt="" width="1254" height="1254">
+    <span class="sol-heart" aria-hidden="true">♥</span>
+  </button>
+  <p id="personal-message" role="status" hidden></p>
+  <div class="gift-option">
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-song" aria-label="Canción del día"><span class="gift-decoration" aria-hidden="true"><img src="snoopy-navidad.png" alt="" width="44" height="44"></span></button>
+    <div class="gift-option-content" id="gift-song" hidden>
+      <p id="song-name"></p>
+      <p><a id="song-link" target="_blank" rel="noopener noreferrer">Buscar en Spotify</a></p>
+    </div>
+  </div>
+  <div class="gift-option gift-option--violet">
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-fact-panel" aria-label="Curiosidad del día"><span class="gift-decoration" aria-hidden="true"><span id="curiosity-mascot">BT21</span></span></button>
+    <div class="gift-option-content" id="gift-fact-panel" hidden>
+      <p id="gift-fact"></p>
+      <p><a id="gift-source" target="_blank" rel="noopener noreferrer"></a></p>
+    </div>
+  </div>
+  <div class="gift-option gift-option--pine">
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-reading-panel" aria-label="Versículo"><span class="gift-decoration" aria-hidden="true"><span class="verse-fruits">🍓 🍊</span></span></button>
+    <div class="gift-option-content" id="gift-reading-panel" hidden>
+      <p id="gift-reading"></p>
+      <p><a id="gift-passage" target="_blank" rel="noopener noreferrer"></a></p>
+    </div>
+  </div>
+  <div class="gift-option gift-option--rose">
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-beauty-panel" aria-label="Tip de belleza"><span class="gift-decoration" aria-hidden="true">💄</span></button>
+    <div class="gift-option-content" id="gift-beauty-panel" hidden>
+      <h3 id="gift-beauty-title"></h3>
+      <p id="gift-beauty"></p>
+    </div>
+  </div>
+</div>
+<form method="dialog"><button class="close">Cerrar</button></form>
+</dialog>
+<dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+  <div class="star" aria-hidden="true">🎁</div>
+  <h2 id="welcome-title">Hola, Giss</h2>
+  <p id="welcome-message">Cada día tendrás un regalo secreto. 💜</p>
+  <form method="dialog"><button type="submit" class="close" autofocus>Ver mi calendario</button></form>
+</dialog>
+<script>
+const personalMessages = [
+  "Hola, mi Giss. Hoy estás hermosa. Si pudiera estar ahí, te lo diría bajito y te daría un abrazo de esos que duran un poquito más. 💜",
+  "Giss bonita, sigue así. Admiro el corazón que le pones a lo que haces. Si hoy dudas de ti, acuérdate de que yo estoy haciendo barra por ti.",
+  "Mi Giss, me encantaría verte abrir esta casilla solo para saber si logré sacarte una sonrisita.",
+  "Si hoy algo te cuesta, ven, te guardo un abrazo. Confío en ti, Giss, incluso en esos ratitos en los que a ti te cuesta hacerlo.",
+  "Hola, preciosa. En medio de todo lo que tengas que hacer hoy, quería colarme un segundo para decirte que te quiero.",
+  "Giss, si hoy encuentras algo rico, cómete el último pedacito sin culpa. Yo solo te pediría que me guardaras un besito.",
+  "Me gusta imaginarte recién despertada, con el pelo haciendo lo que quiere. Incluso así, Giss, me parecerías preciosa.",
+  "Mi Giss, si hoy necesitas ir más despacio, ojalá pudiera caminar a tu lado y agarrarte de la mano.",
+  "Si hoy suena una canción que te hace sonreír, mándamela. Me gustaría escucharla y pensar que la estamos oyendo juntos.",
+  "Giss bonita, me gusta escucharte hablar de lo que te emociona. Se te nota en la voz, y a mí me dan ganas de quedarme escuchándote.",
+  "Cuando hoy te salga bien algo, por chiquito que sea, cuéntamelo. Me encantaría hacer un poquito de fiesta contigo.",
+  "Hoy Sol trae una misión seria, Giss. Tiene que recordarte que eres preciosa y mandarte el besito que yo no puedo meter en esta casilla.",
+  "Mi Giss, ojalá hoy te rías hasta que te duela la pancita. Si logro ser yo quien te haga reír así, mejor todavía.",
+  "Si el día te deja cansada, Giss, te guardo los abrazos y tú eliges si quieres contarme todo o quedarte un ratito en silencio.",
+  "Ya vamos por la mitad, Giss. Cada vez que escribo tu nombre en una de estas notitas, me entran más ganas de verte.",
+  "Hola, mi Giss. Ojalá hoy puedas dormir tranquila. Antes de cerrar los ojos, acuérdate de que aquí hay alguien que te piensa con mucho cariño.",
+  "Si hoy haces una sola cosa, que sea tratarte con ternura. Y si se te olvida, vuelve aquí. Yo encantado de recordártelo, Giss.",
+  "Giss, si hoy te sacas una foto y te da por borrarla porque saliste riéndote raro, esa es justo la que a mí me gustaría ver.",
+  "Me gusta cuando algo te ilusiona tanto que quieres contarlo enseguida. Si hoy te pasa, ven y cuéntamelo todo, mi Giss.",
+  "Abrígate bien si hace frío, preciosa. Yo te prestaría mi buzo, con la esperanza secreta de que nunca me lo devuelvas.",
+  "Giss, si hoy te gana la duda, acuérdate de cuántas veces has podido con algo que daba miedo. Te admiro por intentarlo, incluso cuando cuesta.",
+  "Hoy te deseo una cena rica, una canción para bailar y un ratito cerquita de Sol. Y si me haces un espacio ahí, yo feliz.",
+  "Ya casi es Navidad, mi Giss. Si pudiera pedir una cosita, sería verte sonreír cuando abras el último regalo.",
+  "Feliz Nochebuena, preciosa. Entre la cena, las luces y todo el ruido de hoy, te mando un abrazo solo para ti. De esos que empiezan en la puerta y nadie tiene apuro por terminar.",
+  "Feliz Navidad, mi Giss. Me hizo ilusión preparar cada regalito pensando en ti. Si al cerrar este calendario te quedan ganas de un abrazo, a mí también. Te quiero. De parte de Kevin. 💜"
+]
+const surprises = [
+  ['💃 ¡Que empiece la cumbia!', 'Pon la canción del día y convierte el primer minuto del calendario en una pista de baile.'],
+  ['📸 Una postal que solo tú puedes encontrar', 'Escucha la recomendación de hoy. Luego sal a buscar algo de la naturaleza que merezca una foto.'],
+  ['💜 Un corazón con destinatario', 'Mándale un 💜 a alguien que te haya acompañado este año y cuéntale por qué.'],
+  ['🎤 ¿Con quién cantarías a todo pulmón?', 'Pon la canción de hoy y piensa a quién invitarías a cantar contigo.'],
+  ['🎨 Tu cumbia merece una portada', 'Diseña una portada para tu cumbia favorita usando solo morado, negro y blanco.'],
+  ['🎧 Cinco segundos para adivinar', 'Pon una playlist de chichas y cumbias en aleatorio. Intenta adivinar cada canción en los primeros cinco segundos.'],
+  ['🎶 Esa canción que te lleva de vuelta', 'Escucha «Tu Recuerdo» y anota una memoria bonita que te haya traído la canción.'],
+  ['✨ La cumbia que te sacó a bailar', 'Recuerda la primera cumbia que te animaste a bailar. Si te acuerdas del nombre, vuelve a ponerla hoy.'],
+  ['🕺 El paso secreto del Pimpollo', 'Pon «El Baile del Pimpollo» e inventa un paso que puedas repetir en el coro.'],
+  ['🎙️ ¡Que se escuche el coro!', 'Elige una actuación en directo, sube el volumen y prueba a seguir al público en un estribillo.'],
+  ['💌 Una carta a tu yo de diciembre', 'Con la canción del día de fondo, escribe algo que te gustaría contarle a tu yo del próximo diciembre.'],
+  ['🎆 Enciende el escenario de Tierra Canela', 'Escucha «Escríbeme» e imagina cómo iluminarías el escenario para Tierra Canela.'],
+  ['🎛️ Giss al mando de la fiesta', 'Elige cinco canciones para una fiesta de cumbia. ¿Con cuál empezarías y cuál guardarías para el final?'],
+  ['☕ Mesita para ti y tu canción', 'Hazte una bebida caliente, pon la canción del día y disfruta unos minutos como si estuvieras en un café.'],
+  ['📷 Tu año en siete fotos', 'Elige siete fotos de tu año que quieras guardar. Ponles un título de álbum.'],
+  ['👣 Dos pasos para prender la pista', 'Pon la canción del día y prueba dos pasos de cumbia que puedas bailar sin salir de tu sitio.'],
+  ['🎶 Esa joyita chichera que nadie espera', 'Comparte con alguien una chicha o cumbia que casi nunca recomiendas. Dile por qué la elegiste.'],
+  ['🎟️ Primera fila en tu propia sala', 'Elige una presentación de Tierra Canela que te encante, apaga la luz y convierte tu sala en primera fila.'],
+  ['😂 Run BTS y un ataque de risa', 'Ve un episodio de Run BTS que te haga reír y comparte tu momento favorito con otra persona.'],
+  ['🌟 Tres personas que encendieron tu año', 'Pon la recomendación de hoy y apunta tres personas que hayan iluminado tu año.'],
+  ['🎵 Siete canciones para tu diciembre', 'Arma una playlist de siete chichas o cumbias. Elige la primera según tu ánimo de hoy.'],
+  ['📸 ¡Giss, cámara y acción!', 'Ponte algo morado y recrea una pose de tu actuación favorita. Invita a alguien a sacar la foto.'],
+  ['💌 Ese «hola» que tienes pendiente', 'Pon la recomendación de hoy y saluda a alguien a quien te gustaría volver a ver.'],
+  ['🎄 Que suene la cumbia en Nochebuena', 'Pon «Que Te Perdone Dios» mientras te preparas para celebrar. Elige quién tendrá el próximo turno de DJ.'],
+  ['🎁 El último baile de Navidad, Giss', 'Cierra el calendario con «Motor y Motivo» y regálate una noche de tus canciones favoritas. Borahae 💜']
+]
+const sources = {
+  debut: ['BIGHIT MUSIC · 2 COOL 4 SKOOL', 'https://bts.ibighit.com/eng/discography/detail/2_cool_4_school.html'],
+  anthology: ['BIGHIT MUSIC · Proof', 'https://bts.ibighit.com/eng/discography/detail/proof/index.html'],
+  seven: ['BIGHIT MUSIC · MAP OF THE SOUL : 7', 'https://bts.ibighit.com/eng/discography/detail/map_of_the_soul-7.html'],
+  persona: ['BIGHIT MUSIC · MAP OF THE SOUL : PERSONA', 'https://bts.ibighit.com/eng/discography/detail/map_of_the_soul-persona.html'],
+  live: ['BIGHIT MUSIC · PERMISSION TO DANCE ON STAGE', 'https://bts.ibighit.com/eng/discography/detail/permission-to-dance/index.html'],
+  face: ['BIGHIT MUSIC · FACE', 'https://bts.ibighit.com/eng/discography/jimin/detail/face/'],
+  muse: ['BIGHIT MUSIC · MUSE', 'https://bts.ibighit.com/eng/discography/jimin/detail/muse/'],
+  butter: ['Weverse Magazine · Entrevista de Butter', 'https://magazine.weverse.io/article/view/215?lang=en'],
+  proof: ['Weverse Magazine · Entrevista de Proof', 'https://magazine.weverse.io/article/view/437?lang=en'],
+  diary: ['Weverse Magazine · Jimin’s Production Diary', 'https://magazine.weverse.io/article/view/953?lang=en']
+}
+const giftDetails = [
+  ['butter', 'Cuando Jimin era aprendiz, j-hope le regaló una chaqueta de cuero que antes había sido de SUGA.', 'Isaías 9:2', 'El pueblo que andaba en la oscuridad vio una gran luz.'],
+  ['face', 'FACE fue el primer álbum solista de Jimin y salió el 24 de marzo de 2023.', 'Isaías 9:6', 'Se anuncia el nacimiento de un niño al que llamarán Príncipe de Paz.'],
+  ['debut', 'BTS debutó con «No More Dream» como canción principal de 2 COOL 4 SKOOL.', 'Isaías 11:1', 'Del tronco de Jesé brotará un renuevo, una imagen de esperanza.'],
+  ['butter', 'Jimin dijo que para bailar en un estilo clásico se siente más natural cuando va descalzo.', 'Isaías 40:3–5', 'Una voz llama a preparar el camino del Señor, cuya gloria será vista por todos.'],
+  ['face', '«Set Me Free Pt.2» salió una semana antes que el álbum FACE.', 'Miqueas 5:2', 'De la pequeña Belén saldrá quien guíe a Israel.'],
+  ['seven', 'El 7 de MAP OF THE SOUL : 7 alude a los siete integrantes de BTS y a los siete años del grupo desde su debut.', 'Salmo 85:10–11', 'La misericordia se encuentra con la verdad, y la justicia con la paz.'],
+  ['proof', 'Jimin grabó «With You» con Ha Sung Woon, uno de sus primeros amigos después de mudarse a Seúl.', 'Salmo 98:4–6', 'La tierra entera está invitada a celebrar al Señor con cantos e instrumentos.'],
+  ['face', 'El cierre de FACE es la versión en inglés de «Like Crazy».', 'Isaías 7:14', 'El signo anunciado es el nacimiento de un niño llamado Emmanuel.'],
+  ['persona', 'BTS trabajó con Ed Sheeran en «Make It Right», del álbum MAP OF THE SOUL : PERSONA.', 'Lucas 1:5–7', 'Zacarías e Isabel seguían siendo fieles a Dios a pesar de llevar años esperando un hijo.'],
+  ['butter', 'Para preparar «Butter», Jimin observó cómo bailaban j-hope, V y Jung Kook y tomó ideas de sus estilos.', 'Lucas 1:11–13', 'Un ángel le dice a Zacarías que su oración ha sido escuchada y que Isabel tendrá un hijo.'],
+  ['face', '«Like Crazy» es una canción de synth pop en la que la voz de Jimin contrasta con los sintetizadores y la batería.', 'Lucas 1:14–17', 'El nacimiento de Juan traerá alegría, y su misión será preparar al pueblo para el Señor.'],
+  ['muse', 'Sofia Carson canta con Jimin en «Slow Dance».', 'Lucas 1:18–20', 'Zacarías duda del anuncio y queda sin habla hasta que llegue el momento de su cumplimiento.'],
+  ['anthology', 'La antología Proof reúne 48 pistas en tres discos. El primero recorre varias canciones principales de BTS en orden cronológico.', 'Lucas 1:24–25', 'Isabel queda embarazada y reconoce con gratitud lo que Dios ha hecho por ella.'],
+  ['diary', 'Jimin mostró el proceso creativo de FACE en un documental titulado Jimin’s Production Diary.', 'Lucas 1:57–60', 'Isabel da a luz y, en medio de la alegría de sus vecinos, decide que el niño se llamará Juan.'],
+  ['face', 'En FACE, Jimin pasa de un comienzo titulado «Face-off» al interludio «Dive» antes de llegar a «Like Crazy».', 'Lucas 1:76–79', 'Zacarías anuncia que Juan preparará el camino del Señor y habla de una luz que guiará hacia la paz.'],
+  ['live', 'El primer álbum en vivo de BTS reúne 22 canciones y recoge actuaciones de su gira por Seúl, Los Ángeles y Las Vegas.', 'Lucas 1:26–28', 'El ángel Gabriel llega a Nazaret y saluda a María, recordándole que el Señor está con ella.'],
+  ['muse', 'Jimin dirigió la producción general de MUSE, su segundo álbum solista.', 'Lucas 1:29–33', 'Gabriel tranquiliza a María y le anuncia que el hijo que tendrá se llamará Jesús.'],
+  ['butter', 'Jimin contó que la ropa cambia su manera de sentir un baile. Con un traje se sentía distinto que con ropa informal.', 'Lucas 1:34–38', 'María pregunta cómo sucederá el anuncio y responde que se cumpla en ella lo que Dios ha dicho.'],
+  ['diary', 'En el video de «FIRE», el momento de baile de Jimin que muchos recuerdan aparece en el minuto 3:33.', 'Lucas 1:39–45', 'María visita a Isabel. Al escuchar su saludo, el niño salta de alegría e Isabel bendice a María.'],
+  ['anthology', 'El tercer disco de Proof incluye versiones de prueba de canciones ya publicadas, con grabaciones de las voces de BTS cuando eran más jóvenes.', 'Lucas 1:46–49', 'María alaba a Dios con alegría y agradece las maravillas que ha hecho en ella.'],
+  ['butter', 'Jimin quería bailar descalzo en «ON» durante la grabación en el estadio de Seúl, pero decidió usar calzado por seguridad.', 'Mateo 1:18–21', 'En sueños, un ángel anima a José a recibir a María y le dice que llame Jesús al niño.'],
+  ['muse', 'Jimin presentó «Rebirth» y «Slow Dance» junto a Sofia Carson en un mismo video en vivo de MUSE.', 'Mateo 1:22–25', 'José hace lo que le ha pedido el ángel. Jesús es anunciado como Emmanuel, que significa «Dios con nosotros».'],
+  ['diary', 'En «Spring Day», Jimin tiene un solo de baile que Weverse Magazine comparó con la caída de una flor de cerezo.', 'Lucas 2:1–5', 'Por el censo, José viaja con María desde Nazaret hasta Belén.'],
+  ['debut', 'Aunque 2 COOL 4 SKOOL se presentó como un sencillo, el lanzamiento de debut de BTS dura unos 27 minutos.', 'Lucas 2:6–7', 'En Belén nace Jesús. María lo envuelve en pañales y lo recuesta en un pesebre.'],
+  ['butter', 'Al recordar la presentación de BTS en los Grammy, Jimin dijo que quería devolverle a ARMY parte del apoyo que el grupo había recibido.', 'Lucas 2:10–14', 'El ángel anuncia a los pastores que ha nacido el Salvador. Una multitud celestial alaba a Dios y proclama la paz.']
+]
+const dailySongs = [
+  ["Así Es el Amor", "Jaime Enrique Aymara"],
+  ["Mi Joven Profesor de Amor", "Tierra Canela"],
+  ["En Vida", "Gerardo Morán"],
+  ["El Pájaro Carnavalero", "Ángel Guaraca"],
+  ["Mosaico Manabita", "Don Medardo y sus Players"],
+  ["El Camaleón", "Widinson"],
+  ["Tu Recuerdo", "Tierra Canela"],
+  ["La Media Naranja", "Ángel Guaraca"],
+  ["El Baile del Pimpollo", "Sharon La Hechicera"],
+  ["Cumbia Chonera", "Don Medardo y sus Players"],
+  ["Cariñito", "Azucena Aymara"],
+  ["Escríbeme", "Tierra Canela"],
+  ["El Provinciano", "Gerardo Morán"],
+  ["Zapatea", "Papaya Dada"],
+  ["El Aguajal", "Don Medardo y sus Players"],
+  ["El Cartero", "Widinson"],
+  ["Mala / Cariñito Mío", "Batahola"],
+  ["Guaracadita", "Ángel Guaraca"],
+  ["Corazón Valiente", "Sharon La Hechicera"],
+  ["Vida de Mi Vida", "Tierra Canela"],
+  ["Enamorada", "Azucena Aymara"],
+  ["Dos Morenas", "Widinson"],
+  ["Cuando Salí de Mi Pueblo", "Ángel Guaraca"],
+  ["Que Te Perdone Dios", "Tierra Canela"],
+  ["Motor y Motivo", "Jaime Enrique Aymara"]
+]
+const beautyTips = [
+  ["Rubor de frambuesa", "Pon un toque de rubor frambuesa en la parte alta de cada mejilla y difumínalo hacia la sien con una brocha limpia. Termina con bálsamo con color rosa para repetir el tono en los labios."],
+  ["Delineado espresso", "Con un lápiz marrón, dibuja una línea fina junto a las pestañas superiores. Suaviza el tercio externo con un pincel biselado y termina con un poco de sombra café mate sobre la línea."],
+  ["Labios de cereza degradada", "Aplica un labial cereza en el centro de los labios y difumina el color hacia afuera con un dedo limpio. Añade brillo transparente solo en el centro si quieres que el degradado se vea más jugoso."],
+  ["Párpado de cobre", "Difumina sombra terracota mate en la cuenca. Presiona un cobre satinado en el centro del párpado y suaviza la unión con una brocha limpia. Combínalo con labios canela."],
+  ["Doble delineado ciruela", "Haz un delineado café fino y dibuja una segunda línea ciruela sobre el último tercio. Deja un pequeño espacio entre ambos rabitos para que se distingan al abrir los ojos."],
+  ["Iluminación de velita", "Aplica un iluminador champán en la parte alta de los pómulos, con la yema del dedo. Luego mira el resultado de perfil cerca de una ventana y difumina hasta que solo se note cuando gires la cara."],
+  ["Manicura de bastón de caramelo", "Pinta las uñas de rojo cereza. Cuando se sequen, dibuja dos rayas diagonales finas en blanco en una sola uña y deja secar antes de sellar con brillo."],
+  ["Cejas suaves y definidas", "Peina el inicio de cada ceja hacia arriba y la cola hacia afuera. Rellena solo donde falten pelitos con trazos delgados y vuelve a pasar el cepillito para borrar cualquier línea dura."],
+  ["Sombra verde pino", "Pon verde pino en el tercio externo del párpado y difumina con un marrón suave en la cuenca. Deja el centro libre o añade champán para que el verde destaque más."],
+  ["Rubor durazno y rosa", "Aplica durazno en la parte central de la mejilla y rosa apagado un poco más arriba. Pasa una brocha limpia por donde se unen para conseguir un degradado suave."],
+  ["Labios cacao con brillo", "Perfila con un lápiz cacao y difumina la línea hacia el centro. Aplica brillo transparente o caramelo encima. Si el contorno se ve muy marcado, suavízalo con una brocha de labios."],
+  ["Mirada de lazo morado", "Coloca sombra lavanda en el primer tercio del párpado y malva en el resto. Usa ciruela solo junto a las pestañas superiores para añadir contraste sin tapar el degradado."],
+  ["Luz bajo la ceja", "Prueba una sombra mate apenas más clara que tu piel debajo del arco de la ceja. Difumínala hacia la cuenca y deja el brillo para el párpado, así mantienes dos acabados distintos."],
+  ["Recogido con moño", "Separa dos mechones finos delante, recoge el resto en una coleta baja y cubre la liga con un lazo morado. Para darle un giro, trenza uno de los mechones y sujétalo cerca del lazo."],
+  ["Delineado flotante", "Mirando de frente, marca con un lápiz morado un arco corto sobre la parte externa del párpado, donde se vea con el ojo abierto. Repítelo en el otro ojo y deja el resto con sombra clara."],
+  ["Base ligera y rubor en crema", "Empieza con una capa fina de base solo donde quieras igualar el tono. Aplica el rubor en crema a toquecitos y difumina los bordes con la parte limpia de la esponja."],
+  ["Labial vino con borde suave", "Pon labial vino en capas finas. Con una brocha limpia para labios, suaviza apenas el contorno. Un toque rosado más claro en el centro le da dimensión."],
+  ["Pestañas en abanico", "Pon una capa ligera de máscara y, en el extremo externo, dirige el cepillo hacia la sien. En el centro, péinalas hacia arriba para que se note la diferencia."],
+  ["Ojos moka y perla", "Difumina sombra moka en el borde externo. Deja el interior con un beige mate y añade un toque perlado en el centro del párpado para crear contraste sin cubrir todo de brillo."],
+  ["Puntas doradas", "Aplica una base transparente o nude. Cuando se seque, traza una línea dorada delgada en la punta de cada uña con un pincel fino. Prueba hacerlo solo en los anulares si quieres algo más discreto."],
+  ["Maquillaje para fotos de noche", "Revisa el look con la cámara del celular y una luz cálida de frente. Si el rubor se pierde, añade un toque; si el brillo domina la foto, difumina el iluminador con una brocha limpia."],
+  ["Ahumado guinda", "Dibuja una línea corta con lápiz guinda sobre las pestañas superiores y difumínala antes de que se fije. Encima, añade sombra café rojiza y deja el interior del párpado limpio."],
+  ["Párpado champán con esquina ciruela", "Coloca champán satinado en el centro y ciruela mate en el extremo del párpado. Con una brocha pequeña, junta los colores solo en el borde para que ambos sigan visibles."],
+  ["Nochebuena en rojo y oro", "Combina un labial rojo cereza con sombra oro suave en el centro del párpado y delineado café. Si quieres repetir el dorado en otro detalle, elige unos aretes pequeños."],
+  ["Navidad de plata y malva", "Pon un toque plateado en el centro del párpado sobre sombra malva mate. Termina con labial rosa apagado y, si llevas un lazo morado, úsalo para recoger un lado del pelo."]
+]
+const pet = document.querySelector('#gift-pet')
+const songName = document.querySelector('#song-name')
+const songLink = document.querySelector('#song-link')
+const solPortrait = pet.querySelector('.gift-sol')
+const personalMessage = document.querySelector('#personal-message')
+let messageFromSol
+pet.addEventListener('click', () => {
+  if (!messageFromSol) return
+  personalMessage.hidden = false
+  personalMessage.textContent = messageFromSol
+  pet.setAttribute('aria-expanded', 'true')
+  if (motionPreference.matches) return
+  solPortrait.getAnimations().forEach(animation => animation.cancel())
+  solPortrait.animate([
+    { transform: 'none' },
+    { transform: 'translateY(-.5rem) rotate(-8deg)', offset: .35 },
+    { transform: 'rotate(5deg)', offset: .7 },
+    { transform: 'none' }
+  ], { duration: 600, easing: 'ease-in-out' })
+})
+const holidaySurprises = [
+  { day: 24, panel: document.querySelector('#nochebuena-gift'), action: 'Encender la velita', opened: 'Velita encendida' },
+  { day: 25, panel: document.querySelector('#navidad-gift'), action: 'Abrir mi carta de Navidad', opened: 'Carta abierta' }
+]
+for (const surprise of holidaySurprises) {
+  const button = surprise.panel.querySelector('.holiday-action')
+  const message = document.getElementById(button.getAttribute('aria-controls'))
+  surprise.button = button
+  surprise.message = message
+  button.addEventListener('click', () => {
+    if (surprise.panel.hidden || unlockDate(surprise.day) !== localDate()) return
+    surprise.panel.setAttribute('data-revealed', '')
+    button.setAttribute('aria-expanded', 'true')
+    button.textContent = surprise.opened
+    button.disabled = true
+    message.hidden = false
+    if (surprise.day === 25) celebrate()
+  })
+}
+function showHolidaySurprise(day) {
+  for (const { day: giftDay, panel, button, action, message } of holidaySurprises) {
+    panel.hidden = day !== giftDay
+    panel.removeAttribute('data-revealed')
+    button.setAttribute('aria-expanded', 'false')
+    button.textContent = action
+    button.disabled = false
+    message.hidden = true
+  }
+}
+const detailsPanel = document.querySelector('#gift-details')
+const beautyTipTitle = document.querySelector('#gift-beauty-title')
+const beautyTip = document.querySelector('#gift-beauty')
+const giftOptions = [...detailsPanel.querySelectorAll('.gift-toggle')].map(button => {
+  const panel = document.getElementById(button.getAttribute('aria-controls'))
+  button.addEventListener('click', () => {
+    panel.hidden = !panel.hidden
+    button.setAttribute('aria-expanded', String(!panel.hidden))
+  })
+  return { button, panel }
+})
+const fact = document.querySelector('#gift-fact')
+const factSource = document.querySelector('#gift-source')
+const reading = document.querySelector('#gift-reading')
+const passage = document.querySelector('#gift-passage')
+function showGiftDetails(day, locked) {
+  detailsPanel.hidden = locked
+  giftOptions.forEach(({ button, panel }) => {
+    panel.hidden = true
+    button.setAttribute('aria-expanded', 'false')
+  })
+  if (locked) return
+  const [tipTitle, tipInstructions] = beautyTips[day - 1]
+  beautyTipTitle.textContent = tipTitle
+  beautyTip.textContent = tipInstructions
+  const [song, artist] = dailySongs[day - 1]
+  songName.textContent = song + ' · ' + artist
+  songLink.href = 'https://open.spotify.com/search/' + encodeURIComponent(song + ' ' + artist.replace(' con ', ' '))
+  const [source, curiosity, reference, summary] = giftDetails[day - 1]
+  const [sourceLabel, sourceUrl] = sources[source]
+  fact.textContent = curiosity
+  factSource.textContent = sourceLabel
+  factSource.href = sourceUrl
+  reading.textContent = summary
+  passage.textContent = 'Leer ' + reference
+  passage.href = 'https://www.biblegateway.com/passage/?version=RVR1960&search=' + encodeURIComponent(reference.replace('–', '-'))
+}
+const timezone = 'America/Guayaquil'
+const year = 2026
+const storageKey = 'adviento-25-luces-' + year
+const calendar = document.querySelector('#calendar')
+const dialog = document.querySelector('#gift-dialog')
+const sparkles = document.querySelector('#sparkles')
+sparkles.setAttribute('popover', 'manual')
+let sparkleTimer
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !sparkles.showPopover) return
+  clearTimeout(sparkleTimer)
+  sparkles.replaceChildren()
+  for (let index = 0; index < 16; index++) {
+    const angle = index * Math.PI / 8
+    const sparkle = document.createElement('span')
+    sparkle.className = 'spark'
+    sparkle.textContent = index % 3 === 0 ? '♥' : '✦'
+    sparkle.style.setProperty('--x', Math.cos(angle) * (112 + index % 3 * 42) + 'px')
+    sparkle.style.setProperty('--y', Math.sin(angle) * (155 + index % 3 * 37) + 'px')
+    sparkle.style.setProperty('--delay', index % 4 * 35 + 'ms')
+    sparkles.append(sparkle)
+  }
+  sparkles.showPopover()
+  sparkleTimer = setTimeout(() => sparkles.hidePopover(), 1200)
+}
+dialog.addEventListener('close', () => {
+  clearTimeout(sparkleTimer)
+  if (sparkles.hidePopover) sparkles.hidePopover()
+})
+const isNovena = day => day >= 16 && day <= 24
+const formatter = new Intl.DateTimeFormat('en-CA', {
+  timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'
+})
+let opened = new Set()
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
+  if (Array.isArray(saved)) opened = new Set(saved.filter(day => Number.isInteger(day) && day >= 1 && day <= 25))
+} catch {}
+function localDate() {
+  const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(part => [part.type, part.value]))
+  return Number(parts.year + parts.month + parts.day)
+}
+const unlockDate = day => year * 10000 + 1200 + day
+const giftAvailable = (day, date) => date === unlockDate(day) || (day === 1 && date === unlockDate(2))
+let renderedDate
+const characters = [
+  ['CHIMMY', 'chimmy', '🐶'],
+  ['TATA', 'tata', '❤️'],
+  ['KOYA', 'koya', '🐨'],
+  ['COOKY', 'cooky', '🐰'],
+  ['RJ', 'rj', '🦙'],
+  ['MANG', 'mang_new1', '💜'],
+  ['SHOOKY', 'shooky', '🍪'],
+  ['VAN', 'van', '🤖']
+]
+const characterArt = 'https://cdn-bt21.line-scdn.net/img/character/bt21/'
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
+const giftCharacter = document.querySelector('#gift-character')
+const curiosityMascot = document.querySelector('#curiosity-mascot')
+let characterDay
+function showGiftCharacter(day) {
+  characterDay = day
+  giftCharacter.hidden = day === undefined
+  giftCharacter.replaceChildren()
+  curiosityMascot.textContent = 'BT21'
+  if (day === undefined) return
+  const [name, file, emoji] = characters[(day - 1) % characters.length]
+  const fallback = document.createElement('span')
+  fallback.textContent = emoji
+  fallback.setAttribute('role', 'img')
+  fallback.setAttribute('aria-label', name)
+  giftCharacter.append(fallback)
+  if (motionPreference.matches) return
+  const art = document.createElement('img')
+  art.alt = name + ' de BT21'
+  art.addEventListener('load', () => {
+    if (fallback.parentElement !== giftCharacter) return
+    giftCharacter.replaceChildren(art)
+    const icon = art.cloneNode()
+    icon.alt = ''
+    curiosityMascot.replaceChildren(icon)
+  }, { once: true })
+  art.src = characterArt + file + '.gif'
+}
+motionPreference.addEventListener('change', () => showGiftCharacter(characterDay))
+dialog.addEventListener('close', () => showGiftCharacter(undefined))
+const wrappingColors = ['#734a91', '#85405f', '#415681', '#5b488e']
+const doors = surprises.map((_, index) => {
+  const day = index + 1
+  const door = document.createElement('button')
+  door.type = 'button'
+  door.style.setProperty('--position', index)
+  door.style.setProperty('--wrapping-color', wrappingColors[index % wrappingColors.length])
+  door.innerHTML = '<span class="gift-bow" aria-hidden="true"></span><span class="gift-flakes" aria-hidden="true"><span>❄</span><span>✦</span></span><span class="number"></span><span class="icon" aria-hidden="true"></span>'
+  door.querySelector('.number').textContent = String(day)
+  door.addEventListener('click', () => reveal(day))
+  calendar.append(door)
+  return door
+})
+const treeLights = document.querySelector('#tree-lights')
+const treeStar = document.querySelector('.tree-star')
+const treeBulbs = []
+const bulbColors = ['#ffd583', '#fba8f8', '#ff9fa5', '#a5f9db', '#b6b1ff']
+for (const size of [1, 3, 5, 7, 9]) {
+  const row = document.createElement('div')
+  row.className = 'tree-row'
+  for (let index = 0; index < size; index++) {
+    const bulb = document.createElement('span')
+    bulb.className = 'tree-light'
+    bulb.style.setProperty('--bulb', bulbColors[treeBulbs.length % bulbColors.length])
+    treeBulbs.push(bulb)
+    row.append(bulb)
+  }
+  treeLights.append(row)
+}
+treeStar.addEventListener('click', () => {
+  treeStar.getAnimations().forEach(animation => animation.cancel())
+  if (motionPreference.matches) {
+    treeStar.animate([{ backgroundColor: '#9b6ab5' }, { backgroundColor: '#492862' }], { duration: 250 })
+    return
+  }
+  treeStar.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(17deg)' }, { transform: 'none' }], { duration: 420 })
+  treeBulbs.forEach((bulb, index) => {
+    bulb.getAnimations().forEach(animation => animation.cancel())
+    bulb.animate([
+      { transform: 'none' },
+      { transform: 'scale(1.55)', backgroundColor: '#fff0b6', boxShadow: '0 0 .65rem #ffe2a3' },
+      { transform: 'none' }
+    ], { delay: index * 30, duration: 400 })
+  })
+})
+function render() {
+  renderedDate = localDate()
+  doors.forEach((door, index) => {
+    const day = index + 1
+    const date = unlockDate(day)
+    const today = date === renderedDate
+    const available = giftAvailable(day, renderedDate)
+    const visited = opened.has(day) && date <= renderedDate
+    door.className = ['door', day === 24 && 'eve', day === 25 && 'christmas', today && 'today', visited && 'opened'].filter(Boolean).join(' ')
+    door.lastElementChild.textContent = visited ? '✓' : !available ? '🔒' : isNovena(day) ? '🕯️' : '🎁'
+    const status = available
+      ? (visited ? 'abierta, puedes volver a verla' : 'lista para abrir')
+      : date > renderedDate ? 'pendiente' : 'fecha pasada'
+    door.setAttribute('aria-label', day + ' de diciembre, ' + status + (today ? ', hoy' : ''))
+  })
+  const count = [...opened].filter(day => unlockDate(day) <= renderedDate).length
+  document.querySelector('#progress').textContent = count + ' de 25 abiertas'
+  treeBulbs.forEach((bulb, index) => bulb.toggleAttribute('data-lit', index < count))
+}
+function reveal(day) {
+  const date = localDate()
+  const giftDate = unlockDate(day)
+  const locked = !giftAvailable(day, date)
+  const ended = giftDate < date
+  const [title, message] = surprises[day - 1]
+  document.querySelector('#date').textContent = day + ' de diciembre'
+  document.querySelector('#surprise-title').textContent = locked ? (ended ? 'Este regalo ya pasó' : 'Aún faltan días') : title
+  const availability = ended
+    ? (day === 1 ? 'Este regalo estuvo disponible el 1 y el 2 de diciembre.' : 'Este regalo solo estuvo disponible el ' + day + ' de diciembre.')
+    : 'Este regalo se abre el ' + day + ' de diciembre.'
+  document.querySelector('#surprise').textContent = locked ? availability : message
+  messageFromSol = locked ? '' : personalMessages[day - 1]
+  personalMessage.hidden = true
+  personalMessage.textContent = ''
+  pet.setAttribute('aria-expanded', 'false')
+  showGiftCharacter(locked ? undefined : day)
+  showHolidaySurprise(locked ? undefined : day)
+  showGiftDetails(day, locked)
+  const firstOpening = !locked && !opened.has(day)
+  if (firstOpening) {
+    opened.add(day)
+    try { localStorage.setItem(storageKey, JSON.stringify([...opened])) } catch {}
+  }
+  render()
+  dialog.classList.toggle('gift-opening', !locked)
+  dialog.showModal()
+  dialog.scrollTop = 0
+  if (firstOpening) celebrate()
+}
+function refreshDate() {
+  if (localDate() === renderedDate) return
+  if (dialog.open) dialog.close()
+  render()
+}
+render()
+setInterval(refreshDate, 1000)
+document.addEventListener('visibilitychange', refreshDate)
+
+const welcomeDialog = document.querySelector('#welcome-dialog')
+const welcomeKey = storageKey + '-welcome-seen'
+let welcomeSeen = false
+try { welcomeSeen = localStorage.getItem(welcomeKey) === 'yes' } catch {}
+if (!welcomeSeen) {
+  welcomeDialog.addEventListener('close', () => {
+    try { localStorage.setItem(welcomeKey, 'yes') } catch {}
+  }, { once: true })
+  welcomeDialog.showModal()
+}
+</script>
+</body>
+</html>
