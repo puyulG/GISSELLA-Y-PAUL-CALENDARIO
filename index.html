@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211038">
-<title>Borahae, Gissella y Sol de Jimina de Mike · Calendario de Adviento</title>
+<title>El diablo sabe más por diablo que por diablo · Calendario de Adviento</title>
 <style>
 :root{color-scheme:dark;--ink:#f9efff;--muted:#dac5ed;--glow:#edb8ff;--stage:#190d29}
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ h1,h2,p{margin:0}
 .hero::before{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(circle,#e4bbfd 1px,transparent 2px) 14px 12px/91px 69px,radial-gradient(circle,#ee8dff 1px,transparent 2px) 29px 5px/137px 111px;opacity:.4}
 .stage{display:grid;place-items:center;width:7.4rem;aspect-ratio:1;margin:0 auto 1.1rem;border-radius:50%;border:1px solid #edb8ff85;background:repeating-radial-gradient(circle,#c591f921 0 1px,transparent 2px 7px),#241138;box-shadow:0 0 2.75rem #c47df26b,inset 0 0 1.3rem #b879f35c;transform:rotate(-9deg)}
 
-h1{font-size:clamp(2.45rem,8.6vw,6rem);font-weight:850;line-height:.98;letter-spacing:-.075em;margin:.65rem 0 1rem;text-wrap:balance}
+h1{max-width:19ch;font-size:clamp(2.1rem,6vw,4.4rem);font-weight:850;line-height:1.02;letter-spacing:-.055em;margin:.65rem auto 1rem;text-wrap:balance}
 .hero p:last-child{color:var(--muted)}
 main{width:min(57rem,calc(100% - 2rem));margin:0 auto;padding:1.85rem 0 2.4rem}
 .board-title{display:flex;gap:.45rem 1.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:1rem}
@@ -25,6 +25,7 @@ h2{font-size:1.35rem;line-height:1.2}
 .door:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 .4rem .85rem #df96ff4d}
 :focus-visible{outline:3px solid #f8c8ff;outline-offset:3px}
 footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
+.footer-frijolito{display:block;width:clamp(6.5rem,23vw,10rem);height:auto;margin:0 auto;filter:drop-shadow(0 .4rem .75rem #0e061a80)}
 .korean-dedication{max-width:34rem;margin:.85rem auto 0;color:#f3ceff;font-size:1rem;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 dialog{width:min(29rem,calc(100% - 2rem));border:1px solid #dba0f7;border-radius:1rem;background:#291340;color:var(--ink);text-align:center;padding:2rem;box-shadow:0 1.5rem 5rem #090411a0}
 dialog::backdrop{background:#0c0515c9}
@@ -50,8 +51,6 @@ dialog h2{margin:.6rem 0 .8rem;font-size:1.85rem}
 .gift-toggle[aria-expanded="true"]::after{content:"−"}
 .gift-decoration{display:grid;place-items:center;width:3.25rem;aspect-ratio:1;font-size:1.45rem;line-height:1}
 .gift-decoration img{width:2.75rem;height:2.75rem;object-fit:contain}
-#curiosity-mascot{color:#f7eaff;font-size:.875rem;font-weight:850}
-#curiosity-mascot img{display:block}
 .verse-fruits{white-space:nowrap;font-size:1.05rem;letter-spacing:-.18em;padding-right:.16em}
 .gift-option-content{padding:.8rem 1rem;border-top:1px solid var(--foil)}
 #gift-beauty-title{margin:0 0 .35rem;color:#ffcfda;font-size:1rem}
@@ -93,8 +92,9 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 @media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}.spark{animation:none}}
 .grid{gap:clamp(.45rem,1.2vw,.85rem)}
 .door::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#fff8eacc,#61357545);opacity:.65;transform-origin:top;pointer-events:none}
-.door::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(31deg,#fff5e335 49%,transparent 50%) bottom left/50% 100% no-repeat,linear-gradient(-31deg,#fff5e335 49%,transparent 50%) bottom right/50% 100% no-repeat}
-.mail-seal{position:absolute;left:50%;top:61%;translate:-50% -50%;display:grid;place-items:center;width:clamp(1.15rem,2.5vw,1.7rem);aspect-ratio:1;border:1px solid #fff3cd9e;border-radius:46% 52% 45% 52%;background:var(--seal-color,#704295);color:#fff0c2;box-shadow:0 1px .25rem #45243d69;font-size:clamp(.65rem,1.4vw,.9rem);line-height:1}
+.door::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(31deg,#fff5e341 49%,transparent 50%) bottom left/50% 100% no-repeat,linear-gradient(-31deg,#fff5e341 49%,transparent 50%) bottom right/50% 100% no-repeat,repeating-linear-gradient(-24deg,transparent 0 15px,#fff6e844 15px 17px,#9d1c8e29 17px 20px,transparent 20px 27px)}
+.mail-stars{position:absolute;inset:auto auto .32rem .38rem;color:#fff7dc;text-shadow:0 1px 2px #4a2366;font-size:clamp(.73rem,1.5vw,1rem);letter-spacing:.08em;pointer-events:none}
+.mail-seal{position:absolute;left:50%;top:61%;translate:-50% -50%;display:grid;place-items:center;width:clamp(1.66rem,4.1vw,2.65rem);aspect-ratio:1;border:1px solid #fff3cd9e;border-radius:46% 52% 45% 52%;background:var(--seal-color,#704295);color:#fff0c2;box-shadow:0 1px .25rem #45243d69;font-size:clamp(1rem,2.45vw,1.53rem);line-height:1}
 .mail-stamp{position:absolute;top:.3rem;right:.3rem;display:grid;place-items:center;width:clamp(1.45rem,3.2vw,2.2rem);aspect-ratio:1;border:2px dashed #ffeaca;border-radius:.14rem;background:var(--seal-color,#693e87);color:#fff8e7;box-shadow:0 0 0 1px var(--seal-color,#633782);transform:rotate(6deg);font-size:clamp(.8rem,2.1vw,1.22rem);font-weight:850;line-height:1}
 .door .icon{position:absolute;bottom:.24rem;right:.28rem;display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;background:#fff7ed9c;color:#512866;font-size:.67rem;line-height:1}
 .door.opened .icon{background:#dbf0dc;color:#1d523e}
@@ -109,7 +109,9 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 }
 @media(prefers-reduced-motion:no-preference){
   .door:hover::before,.door:focus-visible::before{animation:mail-flap .4s ease-out}
+  .door:hover .mail-seal,.door:focus-visible .mail-seal{animation:skate-glide .48s ease-in-out}
 }
+@keyframes skate-glide{40%{transform:translateX(.35rem) rotate(-12deg)}75%{transform:translateX(-.15rem) rotate(7deg)}}
 @keyframes mail-flap{45%{transform:scaleY(.74);opacity:.38}}
 .snowfall{position:fixed;z-index:3;inset:0;overflow:hidden;pointer-events:none}
 .snowfall span{position:absolute;inset:calc(0px - var(--tile-height)) calc(0px - var(--tile-width)) 0;background-repeat:repeat;animation:snow-drift var(--duration) linear infinite;background-size:var(--tile-width) var(--tile-height)}
@@ -141,18 +143,10 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 @keyframes character-arrival{from{opacity:0;transform:translateY(.55rem) scale(.86)}72%{opacity:1;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
 @keyframes page-unfold{from{opacity:0;transform:translateY(-.25rem) scale(.97)}to{opacity:1;transform:none}}
 @keyframes sol-heart-rise{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:translate(.25rem,-.5rem) rotate(10deg)}100%{opacity:0;transform:translate(.85rem,-2.7rem) rotate(20deg) scale(1.2)}}
-.tree-card{display:grid;grid-template-columns:minmax(0,1fr) 14rem;align-items:center;gap:.75rem;margin-top:1.4rem;padding:1.15rem 1.45rem;border:1px solid #d4a4ed75;border-radius:1rem;background:radial-gradient(ellipse at 80% 65%,#6a3b876b,transparent 64%),#25133a}
-.tree-copy p{margin-top:.55rem;color:var(--muted)}
-.tree-scene{position:relative;display:grid;justify-items:center;padding-bottom:1.1rem}
-.tree-scene::after{content:"";position:absolute;bottom:.25rem;width:1.25rem;height:1.45rem;border-radius:.15rem;background:#a8675b}
-.tree-star{position:relative;z-index:2;display:grid;place-items:center;width:2.65rem;height:2.65rem;margin-bottom:-.4rem;border:1px solid #ffe2a3;border-radius:50%;background:#492862;color:#ffe6a5;box-shadow:0 0 .8rem #ffdb9473;font:inherit;font-size:1.45rem;cursor:pointer}
-.tree-star:hover,.tree-star:focus-visible{background:#6b377e}
-.tree-foliage{position:relative;z-index:1;display:grid;align-items:end;width:11.85rem;height:9rem;padding:0 .65rem .55rem;clip-path:polygon(50% 0,67% 28%,61% 28%,80% 55%,72% 55%,99% 100%,1% 100%,28% 55%,20% 55%,39% 28%,33% 28%);background:repeating-linear-gradient(18deg,#ffdc8c38 0 2px,transparent 2px 29px),linear-gradient(110deg,#234f45,#396b63 50%,#204837)}
-#tree-lights{display:grid;align-content:space-between;height:6.8rem;padding-bottom:.25rem}
-.tree-row{display:flex;justify-content:center;gap:.38rem}
-.tree-light{display:block;width:.46rem;height:.46rem;border-radius:50%;background:#142d32;border:1px solid #cde3dd67}
-.tree-light[data-lit]{background:var(--bulb);border-color:#fff7dd;box-shadow:0 0 .5rem var(--bulb)}
-@media(max-width:560px){.tree-card{grid-template-columns:1fr;text-align:center}.tree-copy p{max-width:27ch;margin:.5rem auto .25rem}}
+.luna-christmas{width:min(100%,19.5rem);margin:.85rem auto 0;overflow:hidden;border:1px solid #d4a4ed85;border-radius:1rem;background:#3a2255;box-shadow:0 .65rem 1.6rem #12072066}
+.luna-christmas img{display:block;width:100%;height:auto}
+.welcome-extra{margin-top:.75rem}
+.welcome-extra a{color:#f9d6ff;text-underline-offset:.18em}
 .door.eve{--festive-paper:#f6c8ad;border-color:#ffe2ad}
 .door.christmas{--festive-paper:#ffe1a8;border-color:#fff2cd;box-shadow:0 0 .95rem #f9c37475}
 .door.eve .mail-stamp,.door.eve .mail-seal{background:#9d4c5a}
@@ -211,7 +205,7 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 <div class="stage">
   <img class="sol-portrait" src="sol-retrato.png" alt="Retrato de Sol, una perrita negra con marcas color café dorado" width="512" height="512" decoding="async">
 </div>
-<h1>Borahae, Gissella <span class="hero-pet-name">y Sol de Jimina de Mike</span></h1>
+<h1>El diablo sabe más por diablo que por diablo <span class="hero-pet-name">Sol de Jimina de Mike</span></h1>
 <p>Hice este calendario para acompañarte hasta Navidad, un día a la vez.</p>
 <p class="signature">De parte de Kevin <span aria-hidden="true">💜</span></p>
 </header>
@@ -221,18 +215,9 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 <p id="progress" aria-live="polite"></p>
 </div>
 <section class="grid" id="calendar" aria-labelledby="calendar-title"></section>
-<section class="tree-card" aria-labelledby="tree-title">
-  <div class="tree-copy">
-    <h2 id="tree-title">El arbolito de Giss</h2>
-    <p>Cada regalo que abras encenderá una luz. Toca la estrella para verlas bailar.</p>
-  </div>
-  <div class="tree-scene">
-    <button type="button" class="tree-star" aria-label="Hacer brillar el árbol">✦</button>
-    <div class="tree-foliage" aria-hidden="true"><div id="tree-lights"></div></div>
-  </div>
-</section>
 </main>
 <footer>
+  <img class="footer-frijolito" src="frijolito-navidad.png" alt="Frijolito con un gorrito navideño" width="320" height="320" loading="lazy" decoding="async">
   <p class="korean-dedication" lang="ko">네가 완전히 자유롭길 바라. 온 세상이 네 앞에 펼쳐져 있어도, 언제나 내 곁에 머물기로 마음먹었으면 좋겠어.</p>
 </footer>
 <div id="sparkles" aria-hidden="true"></div>
@@ -292,7 +277,7 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
     </div>
   </div>
   <div class="gift-option gift-option--violet">
-    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-fact-panel" aria-label="Curiosidad del día"><span class="gift-decoration" aria-hidden="true"><span id="curiosity-mascot">BT21</span></span></button>
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-fact-panel" aria-label="Curiosidad de Navidad"><span class="gift-decoration" aria-hidden="true">🎄</span></button>
     <div class="gift-option-content" id="gift-fact-panel" hidden>
       <p id="gift-fact"></p>
       <p><a id="gift-source" target="_blank" rel="noopener noreferrer"></a></p>
@@ -315,10 +300,14 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 </div>
 <form method="dialog"><button class="close">Cerrar</button></form>
 </dialog>
-<dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+<dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message welcome-novela">
   <div class="star" aria-hidden="true">🎁</div>
   <h2 id="welcome-title">Hola, Giss bonita</h2>
   <p id="welcome-message">Me encanta cómo te cae el pelo cuando inclinas la cabeza y esa sonrisita que se te escapa cuando algo te da risa. Qué linda eres, Giss. Hice este calendario pensando en ti. Cada día tendrás un regalo secreto. 💜</p>
+  <figure class="luna-christmas">
+    <img src="soy-luna-navidad.jpg" alt="Luna Valente patina con su camiseta de mandarina junto a Sol y Frijolito, que llevan gorritos navideños" width="1200" height="800" decoding="async">
+  </figure>
+  <p class="welcome-extra" id="welcome-novela">Si hoy te apetece ver una novela, regálate un ratito con <a href="https://record.r7.com/os-dez-mandamentos/" target="_blank" rel="noopener noreferrer">Los Diez Mandamientos</a>.</p>
   <form method="dialog"><button type="submit" class="close" autofocus>Ver mi calendario</button></form>
 </dialog>
 <script>
@@ -377,43 +366,46 @@ const surprises = [
   ['🎁 El último baile de Navidad, Giss', 'Cierra el calendario con «Motor y Motivo» y regálate una noche de tus canciones favoritas. Borahae 💜']
 ]
 const sources = {
-  debut: ['BIGHIT MUSIC · 2 COOL 4 SKOOL', 'https://bts.ibighit.com/eng/discography/detail/2_cool_4_school.html'],
-  anthology: ['BIGHIT MUSIC · Proof', 'https://bts.ibighit.com/eng/discography/detail/proof/index.html'],
-  seven: ['BIGHIT MUSIC · MAP OF THE SOUL : 7', 'https://bts.ibighit.com/eng/discography/detail/map_of_the_soul-7.html'],
-  persona: ['BIGHIT MUSIC · MAP OF THE SOUL : PERSONA', 'https://bts.ibighit.com/eng/discography/detail/map_of_the_soul-persona.html'],
-  live: ['BIGHIT MUSIC · PERMISSION TO DANCE ON STAGE', 'https://bts.ibighit.com/eng/discography/detail/permission-to-dance/index.html'],
-  face: ['BIGHIT MUSIC · FACE', 'https://bts.ibighit.com/eng/discography/jimin/detail/face/'],
-  muse: ['BIGHIT MUSIC · MUSE', 'https://bts.ibighit.com/eng/discography/jimin/detail/muse/'],
-  butter: ['Weverse Magazine · Entrevista de Butter', 'https://magazine.weverse.io/article/view/215?lang=en'],
-  proof: ['Weverse Magazine · Entrevista de Proof', 'https://magazine.weverse.io/article/view/437?lang=en'],
-  diary: ['Weverse Magazine · Jimin’s Production Diary', 'https://magazine.weverse.io/article/view/953?lang=en']
+  cuenca: ["Ecuador Travel · El Niño Viajero", "https://ecuador.travel/category/tradiciones/"],
+  ecuador: ["Ecuador Travel · Navidad en Ecuador", "https://ecuador.travel/press/page/8/?lang=en"],
+  tarjeta: ["Biblioteca del Congreso · Primera tarjeta", "https://blogs.loc.gov/loc/2019/12/dear-whoever-you-are-heres-the-first-christmas-card/"],
+  victoria: ["Biblioteca del Congreso · Navidad victoriana", "https://blogs.loc.gov/folklife/2021/12/scrooges-prize-turkey-victorian-christmas-foodways-in-dickenss-a-christmas-carol/"],
+  flor: ["Biblioteca del Congreso · Flor de Nochebuena", "https://blogs.loc.gov/loc/2021/12/poinsettia-how-a-us-diplomat-made-a-mexican-flower-an-international-favorite/"],
+  luces: ["Smithsonian · Luces navideñas", "https://americanhistory.si.edu/explore/stories/bringing-new-light-history-outside"],
+  cracker: ["Museo V&A · El Christmas cracker", "https://www.vam.ac.uk/articles/the-christmas-cracker"],
+  archivos: ["Archivos Nacionales británicos · Tom Smith", "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-topic/arts-and-culture/tom-smiths-christmas-crackers/"],
+  pesebre: ["Vaticano · Historia del pesebre", "https://www.vatican.va/content/francesco/en/apost_letters/documents/papa-francesco-lettera-ap_20191201_admirabile-signum.html"],
+  villancico: ["Museo de Oberndorf · Noche de paz", "https://www.stillenacht.at/en/museums/silent-night-museum-oberndorf"],
+  mohr: ["Sociedad Noche de Paz · Joseph Mohr", "https://www.stillenacht.at/en/history/joseph-mohr"],
+  partitura: ["Biblioteca del Congreso · Partitura de Jingle Bells", "https://www.loc.gov/item/2023812429/"],
+  salzburgo: ["Turismo de Salzburgo · Noche de paz", "https://www.salzburg.info/en/salzburg/advent/silent-night"],
 }
 const giftDetails = [
-  ['butter', 'Cuando Jimin era aprendiz, j-hope le regaló una chaqueta de cuero que antes había sido de SUGA.', 'Isaías 9:2', 'El pueblo que andaba en la oscuridad vio una gran luz.'],
-  ['face', 'FACE fue el primer álbum solista de Jimin y salió el 24 de marzo de 2023.', 'Isaías 9:6', 'Se anuncia el nacimiento de un niño al que llamarán Príncipe de Paz.'],
-  ['debut', 'BTS debutó con «No More Dream» como canción principal de 2 COOL 4 SKOOL.', 'Isaías 11:1', 'Del tronco de Jesé brotará un renuevo, una imagen de esperanza.'],
-  ['butter', 'Jimin dijo que para bailar en un estilo clásico se siente más natural cuando va descalzo.', 'Isaías 40:3–5', 'Una voz llama a preparar el camino del Señor, cuya gloria será vista por todos.'],
-  ['face', '«Set Me Free Pt.2» salió una semana antes que el álbum FACE.', 'Miqueas 5:2', 'De la pequeña Belén saldrá quien guíe a Israel.'],
-  ['seven', 'El 7 de MAP OF THE SOUL : 7 alude a los siete integrantes de BTS y a los siete años del grupo desde su debut.', 'Salmo 85:10–11', 'La misericordia se encuentra con la verdad, y la justicia con la paz.'],
-  ['proof', 'Jimin grabó «With You» con Ha Sung Woon, uno de sus primeros amigos después de mudarse a Seúl.', 'Salmo 98:4–6', 'La tierra entera está invitada a celebrar al Señor con cantos e instrumentos.'],
-  ['face', 'El cierre de FACE es la versión en inglés de «Like Crazy».', 'Isaías 7:14', 'El signo anunciado es el nacimiento de un niño llamado Emmanuel.'],
-  ['persona', 'BTS trabajó con Ed Sheeran en «Make It Right», del álbum MAP OF THE SOUL : PERSONA.', 'Lucas 1:5–7', 'Zacarías e Isabel seguían siendo fieles a Dios a pesar de llevar años esperando un hijo.'],
-  ['butter', 'Para preparar «Butter», Jimin observó cómo bailaban j-hope, V y Jung Kook y tomó ideas de sus estilos.', 'Lucas 1:11–13', 'Un ángel le dice a Zacarías que su oración ha sido escuchada y que Isabel tendrá un hijo.'],
-  ['face', '«Like Crazy» es una canción de synth pop en la que la voz de Jimin contrasta con los sintetizadores y la batería.', 'Lucas 1:14–17', 'El nacimiento de Juan traerá alegría, y su misión será preparar al pueblo para el Señor.'],
-  ['muse', 'Sofia Carson canta con Jimin en «Slow Dance».', 'Lucas 1:18–20', 'Zacarías duda del anuncio y queda sin habla hasta que llegue el momento de su cumplimiento.'],
-  ['anthology', 'La antología Proof reúne 48 pistas en tres discos. El primero recorre varias canciones principales de BTS en orden cronológico.', 'Lucas 1:24–25', 'Isabel queda embarazada y reconoce con gratitud lo que Dios ha hecho por ella.'],
-  ['diary', 'Jimin mostró el proceso creativo de FACE en un documental titulado Jimin’s Production Diary.', 'Lucas 1:57–60', 'Isabel da a luz y, en medio de la alegría de sus vecinos, decide que el niño se llamará Juan.'],
-  ['face', 'En FACE, Jimin pasa de un comienzo titulado «Face-off» al interludio «Dive» antes de llegar a «Like Crazy».', 'Lucas 1:76–79', 'Zacarías anuncia que Juan preparará el camino del Señor y habla de una luz que guiará hacia la paz.'],
-  ['live', 'El primer álbum en vivo de BTS reúne 22 canciones y recoge actuaciones de su gira por Seúl, Los Ángeles y Las Vegas.', 'Lucas 1:26–28', 'El ángel Gabriel llega a Nazaret y saluda a María, recordándole que el Señor está con ella.'],
-  ['muse', 'Jimin dirigió la producción general de MUSE, su segundo álbum solista.', 'Lucas 1:29–33', 'Gabriel tranquiliza a María y le anuncia que el hijo que tendrá se llamará Jesús.'],
-  ['butter', 'Jimin contó que la ropa cambia su manera de sentir un baile. Con un traje se sentía distinto que con ropa informal.', 'Lucas 1:34–38', 'María pregunta cómo sucederá el anuncio y responde que se cumpla en ella lo que Dios ha dicho.'],
-  ['diary', 'En el video de «FIRE», el momento de baile de Jimin que muchos recuerdan aparece en el minuto 3:33.', 'Lucas 1:39–45', 'María visita a Isabel. Al escuchar su saludo, el niño salta de alegría e Isabel bendice a María.'],
-  ['anthology', 'El tercer disco de Proof incluye versiones de prueba de canciones ya publicadas, con grabaciones de las voces de BTS cuando eran más jóvenes.', 'Lucas 1:46–49', 'María alaba a Dios con alegría y agradece las maravillas que ha hecho en ella.'],
-  ['butter', 'Jimin quería bailar descalzo en «ON» durante la grabación en el estadio de Seúl, pero decidió usar calzado por seguridad.', 'Mateo 1:18–21', 'En sueños, un ángel anima a José a recibir a María y le dice que llame Jesús al niño.'],
-  ['muse', 'Jimin presentó «Rebirth» y «Slow Dance» junto a Sofia Carson en un mismo video en vivo de MUSE.', 'Mateo 1:22–25', 'José hace lo que le ha pedido el ángel. Jesús es anunciado como Emmanuel, que significa «Dios con nosotros».'],
-  ['diary', 'En «Spring Day», Jimin tiene un solo de baile que Weverse Magazine comparó con la caída de una flor de cerezo.', 'Lucas 2:1–5', 'Por el censo, José viaja con María desde Nazaret hasta Belén.'],
-  ['debut', 'Aunque 2 COOL 4 SKOOL se presentó como un sencillo, el lanzamiento de debut de BTS dura unos 27 minutos.', 'Lucas 2:6–7', 'En Belén nace Jesús. María lo envuelve en pañales y lo recuesta en un pesebre.'],
-  ['butter', 'Al recordar la presentación de BTS en los Grammy, Jimin dijo que quería devolverle a ARMY parte del apoyo que el grupo había recibido.', 'Lucas 2:10–14', 'El ángel anuncia a los pastores que ha nacido el Salvador. Una multitud celestial alaba a Dios y proclama la paz.']
+  ["tarjeta", "La primera tarjeta navideña comercial se encargó en 1843, el mismo año en que Charles Dickens publicó Cuento de Navidad.", 'Isaías 9:2', 'El pueblo que andaba en la oscuridad vio una gran luz.'],
+  ["luces", "Edward H. Johnson, colaborador de Thomas Edison, ideó luces eléctricas para el árbol de Navidad en 1882.", 'Isaías 9:6', 'Se anuncia el nacimiento de un niño al que llamarán Príncipe de Paz.'],
+  ["flor", "En México la poinsettia se conoce como flor de Nochebuena por la época del año en que florece.", 'Isaías 11:1', 'Del tronco de Jesé brotará un renuevo, una imagen de esperanza.'],
+  ["cracker", "Los crackers navideños británicos nacieron de una idea de Tom Smith, un confitero de Londres inspirado por dulces envueltos en papel.", 'Isaías 40:3–5', 'Una voz llama a preparar el camino del Señor, cuya gloria será vista por todos.'],
+  ["victoria", "La reina Carlota ya había introducido el árbol de Navidad en residencias reales británicas hacia 1800, antes de la época de Victoria y Alberto.", 'Miqueas 5:2', 'De la pequeña Belén saldrá quien guíe a Israel.'],
+  ["partitura", "La partitura de «Jingle Bells» de 1857 llevaba otro título, «The One Horse Open Sleigh», que alude a un trineo tirado por un solo caballo.", 'Salmo 85:10–11', 'La misericordia se encuentra con la verdad, y la justicia con la paz.'],
+  ["pesebre", "San Francisco de Asís preparó un pesebre en Greccio, Italia, para celebrar la Navidad de 1223.", 'Salmo 98:4–6', 'La tierra entera está invitada a celebrar al Señor con cantos e instrumentos.'],
+  ["cuenca", "La imagen del Niño Viajero de Cuenca debe su nombre a una peregrinación a Tierra Santa que hizo en 1961.", 'Isaías 7:14', 'El signo anunciado es el nacimiento de un niño llamado Emmanuel.'],
+  ["tarjeta", "La primera tarjeta comercial mostraba a una familia celebrando y tenía espacios para escribir el nombre de quien la enviaba y de quien la recibía.", 'Lucas 1:5–7', 'Zacarías e Isabel seguían siendo fieles a Dios a pesar de llevar años esperando un hijo.'],
+  ["mohr", "Joseph Mohr escribió el texto de «Noche de paz» en 1816, dos años antes de que se cantara por primera vez.", 'Lucas 1:11–13', 'Un ángel le dice a Zacarías que su oración ha sido escuchada y que Isabel tendrá un hijo.'],
+  ["ecuador", "En Quito se instala un pesebre iluminado en El Panecillo, una elevación del centro histórico.", 'Lucas 1:14–17', 'El nacimiento de Juan traerá alegría, y su misión será preparar al pueblo para el Señor.'],
+  ["flor", "Joel Poinsett, diplomático estadounidense en México, ayudó a popularizar en su país la planta a la que dio nombre en inglés.", 'Lucas 1:18–20', 'Zacarías duda del anuncio y queda sin habla hasta que llegue el momento de su cumplimiento.'],
+  ["cracker", "Antes de que los crackers se conocieran por su chasquido, Tom Smith añadía pequeños mensajes de amor dentro del envoltorio de sus dulces.", 'Lucas 1:24–25', 'Isabel queda embarazada y reconoce con gratitud lo que Dios ha hecho por ella.'],
+  ["cuenca", "La víspera del Pase del Niño Viajero se celebra una velada en Cuenca donde se comparte pan y café con los asistentes.", 'Lucas 1:57–60', 'Isabel da a luz y, en medio de la alegría de sus vecinos, decide que el niño se llamará Juan.'],
+  ["pesebre", "En la celebración de Greccio no hubo figuras de yeso ni de madera. Las personas reunidas representaron el nacimiento.", 'Lucas 1:76–79', 'Zacarías anuncia que Juan preparará el camino del Señor y habla de una luz que guiará hacia la paz.'],
+  ["salzburgo", "Franz Xaver Gruber compuso la melodía de «Noche de paz» en la escuela de Arnsdorf, cerca de Oberndorf.", 'Lucas 1:26–28', 'El ángel Gabriel llega a Nazaret y saluda a María, recordándole que el Señor está con ella.'],
+  ["ecuador", "Los Pases del Niño de Riobamba recorren las calles con comparsas, danzantes y bandas de pueblo.", 'Lucas 1:29–33', 'Gabriel tranquiliza a María y le anuncia que el hijo que tendrá se llamará Jesús.'],
+  ["flor", "El botánico Robert Buist exhibió en Filadelfia una flor de Nochebuena en 1829, tras recibir un ejemplar enviado por Poinsett.", 'Lucas 1:34–38', 'María pregunta cómo sucederá el anuncio y responde que se cumpla en ella lo que Dios ha dicho.'],
+  ["cuenca", "En el Pase del Niño Viajero, niños y niñas representan personajes bíblicos junto a figuras de las comunidades del Ecuador.", 'Lucas 1:39–45', 'María visita a Isabel. Al escuchar su saludo, el niño salta de alegría e Isabel bendice a María.'],
+  ["victoria", "En 1841, la reina Victoria escribió en su diario sobre el aroma de los árboles de Navidad en el castillo de Windsor.", 'Lucas 1:46–49', 'María alaba a Dios con alegría y agradece las maravillas que ha hecho en ella.'],
+  ["archivos", "Un diseño de caja de crackers de 1907 anunciaba una sorpresa poco común para Navidad con ilustraciones de los gatos de Louis Wain.", 'Mateo 1:18–21', 'En sueños, un ángel anima a José a recibir a María y le dice que llame Jesús al niño.'],
+  ["salzburgo", "Salzburgo, Tirol y Alta Austria celebraron en 2018 los doscientos años de «Noche de paz».", 'Mateo 1:22–25', 'José hace lo que le ha pedido el ángel. Jesús es anunciado como Emmanuel, que significa «Dios con nosotros».'],
+  ["cuenca", "En la procesión de Cuenca, los mayorales representan a figuras del antiguo mundo de las haciendas de Azuay y Cañar.", 'Lucas 2:1–5', 'Por el censo, José viaja con María desde Nazaret hasta Belén.'],
+  ["villancico", "«Noche de paz» se cantó por primera vez en la Nochebuena de 1818, en la iglesia de San Nicolás de Oberndorf, Austria.", 'Lucas 2:6–7', 'En Belén nace Jesús. María lo envuelve en pañales y lo recuesta en un pesebre.'],
+  ["villancico", "Donde se estrenó «Noche de paz» se levantó una capilla conmemorativa, inaugurada en 1937.", 'Lucas 2:10–14', 'El ángel anuncia a los pastores que ha nacido el Salvador. Una multitud celestial alaba a Dios y proclama la paz.']
 ]
 const dailySongs = [
   ["Así Es el Amor", "Jaime Enrique Aymara"],
@@ -691,13 +683,11 @@ const characters = [
 const characterArt = 'https://cdn-bt21.line-scdn.net/img/character/bt21/'
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)')
 const giftCharacter = document.querySelector('#gift-character')
-const curiosityMascot = document.querySelector('#curiosity-mascot')
 let characterDay
 function showGiftCharacter(day) {
   characterDay = day
   giftCharacter.hidden = day === undefined
   giftCharacter.replaceChildren()
-  curiosityMascot.textContent = 'BT21'
   if (day === undefined) return
   const [name, file, emoji] = characters[(day - 1) % characters.length]
   const fallback = document.createElement('span')
@@ -712,23 +702,20 @@ function showGiftCharacter(day) {
   art.addEventListener('load', () => {
     if (fallback.parentElement !== giftCharacter) return
     giftCharacter.replaceChildren(art)
-    const icon = art.cloneNode()
-    icon.alt = ''
-    curiosityMascot.replaceChildren(icon)
   }, { once: true })
   art.src = characterArt + file + '.gif'
 }
 motionPreference.addEventListener('change', () => showGiftCharacter(characterDay))
 dialog.addEventListener('close', () => showGiftCharacter(undefined))
 const letterColors = [
-  ['#c3a5ee', '#653890'],
-  ['#f4a3b3', '#9c304d'],
-  ['#91c9e8', '#275c82'],
-  ['#99d2b4', '#2b654f'],
-  ['#efb47f', '#8d4931'],
-  ['#e2a8dc', '#853d7b'],
-  ['#eed080', '#78552a'],
-  ['#a3d6d2', '#2f676c']
+  ['#be91ff', '#5f238e'],
+  ['#ff80b8', '#941652'],
+  ['#6bdbea', '#125b80'],
+  ['#c8ef68', '#43601c'],
+  ['#ffab67', '#963d31'],
+  ['#ff8bea', '#872779'],
+  ['#ffdf59', '#78501d'],
+  ['#79b8ff', '#2d4a9a']
 ]
 const doors = surprises.map((_, index) => {
   const day = index + 1
@@ -738,43 +725,11 @@ const doors = surprises.map((_, index) => {
   const [paper, seal] = letterColors[index % letterColors.length]
   door.style.setProperty('--letter-paper', paper)
   door.style.setProperty('--seal-color', seal)
-  door.innerHTML = '<span class="mail-seal" aria-hidden="true">✦</span><span class="mail-stamp" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span>'
+  door.innerHTML = '<span class="mail-seal" aria-hidden="true">🛼</span><span class="mail-stars" aria-hidden="true">✦ ✧</span><span class="mail-stamp" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span>'
   door.querySelector('.mail-stamp').textContent = String(day)
   door.addEventListener('click', () => reveal(day))
   calendar.append(door)
   return door
-})
-const treeLights = document.querySelector('#tree-lights')
-const treeStar = document.querySelector('.tree-star')
-const treeBulbs = []
-const bulbColors = ['#ffd583', '#fba8f8', '#ff9fa5', '#a5f9db', '#b6b1ff']
-for (const size of [1, 3, 5, 7, 9]) {
-  const row = document.createElement('div')
-  row.className = 'tree-row'
-  for (let index = 0; index < size; index++) {
-    const bulb = document.createElement('span')
-    bulb.className = 'tree-light'
-    bulb.style.setProperty('--bulb', bulbColors[treeBulbs.length % bulbColors.length])
-    treeBulbs.push(bulb)
-    row.append(bulb)
-  }
-  treeLights.append(row)
-}
-treeStar.addEventListener('click', () => {
-  treeStar.getAnimations().forEach(animation => animation.cancel())
-  if (motionPreference.matches) {
-    treeStar.animate([{ backgroundColor: '#9b6ab5' }, { backgroundColor: '#492862' }], { duration: 250 })
-    return
-  }
-  treeStar.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(17deg)' }, { transform: 'none' }], { duration: 420 })
-  treeBulbs.forEach((bulb, index) => {
-    bulb.getAnimations().forEach(animation => animation.cancel())
-    bulb.animate([
-      { transform: 'none' },
-      { transform: 'scale(1.55)', backgroundColor: '#fff0b6', boxShadow: '0 0 .65rem #ffe2a3' },
-      { transform: 'none' }
-    ], { delay: index * 30, duration: 400 })
-  })
 })
 function render() {
   renderedDate = localDate()
@@ -793,7 +748,6 @@ function render() {
   })
   const count = [...opened].filter(day => unlockDate(day) <= renderedDate).length
   document.querySelector('#progress').textContent = count + ' de 25 abiertas'
-  treeBulbs.forEach((bulb, index) => bulb.toggleAttribute('data-lit', index < count))
 }
 function reveal(day) {
   const date = localDate()
