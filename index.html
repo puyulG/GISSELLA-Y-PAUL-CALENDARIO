@@ -21,18 +21,9 @@ main{width:min(57rem,calc(100% - 2rem));margin:0 auto;padding:1.85rem 0 2.4rem}
 h2{font-size:1.35rem;line-height:1.2}
 #progress{color:var(--muted);font-weight:650;font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
-.door{position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:6.4rem;display:grid;place-content:center;justify-items:center;gap:.25rem;border:1px solid #a673ca60;border-radius:.85rem;background:linear-gradient(145deg,#422266,#251338);color:var(--ink);cursor:pointer;padding:.65rem .2rem;font:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
-.door:nth-child(3n){background:linear-gradient(145deg,#4a205f,#291238)}
-.door:nth-child(3n + 1){background:linear-gradient(145deg,#462b75,#251743)}
-.door::before{content:"";position:absolute;z-index:-1;width:6rem;aspect-ratio:1;top:-3.2rem;right:-2.4rem;border-radius:50%;background:repeating-radial-gradient(circle,#e6c0ff35 0 1px,transparent 2px 6px);pointer-events:none}
-.door:hover{transform:translateY(-3px);box-shadow:0 .35rem 1.25rem #be7af253;border-color:#efbaff}
+.door{--envelope-paper:var(--festive-paper,var(--letter-paper,#dfc6f4));position:relative;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:1.34;display:grid;place-items:center;padding:1rem .25rem .4rem;border:1px solid #e4c6f8;border-radius:.65rem;background:var(--envelope-paper);background:linear-gradient(155deg,color-mix(in srgb,var(--envelope-paper) 64%,#fff6df),var(--envelope-paper));color:#48285c;font:inherit;cursor:pointer;box-shadow:0 .25rem .55rem #12082070;transition:transform .2s,box-shadow .2s}
+.door:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 .4rem .85rem #df96ff4d}
 :focus-visible{outline:3px solid #f8c8ff;outline-offset:3px}
-.number{font-size:clamp(1.4rem,4vw,2.4rem);line-height:1;font-weight:820;letter-spacing:-.06em}
-.icon{font-size:.92rem;line-height:1.35;color:#f7caff}
-.door.opened{background:linear-gradient(140deg,#5d2c92,#321a52)}
-.door.christmas{background:linear-gradient(140deg,#753fac,#42145e);border-color:#eab5f6}
-.door.today{background:linear-gradient(140deg,#edb3ff,#ac78ff);color:#24103a;border-color:#f6d7ff;box-shadow:0 0 1rem #ba76f75c}
-.today .icon{color:#24103a}
 footer{text-align:center;color:var(--muted);padding:0 1rem 2rem}
 .korean-dedication{max-width:34rem;margin:.85rem auto 0;color:#f3ceff;font-size:1rem;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 dialog{width:min(29rem,calc(100% - 2rem));border:1px solid #dba0f7;border-radius:1rem;background:#291340;color:var(--ink);text-align:center;padding:2rem;box-shadow:0 1.5rem 5rem #090411a0}
@@ -41,7 +32,7 @@ dialog .star{color:var(--glow);font-size:2.15rem;line-height:1;margin-bottom:.85
 dialog h2{margin:.6rem 0 .8rem;font-size:1.85rem}
 #date{color:var(--glow);font-weight:700;font-size:.9rem}
 .close{margin-top:1.25rem;border:0;border-radius:.5rem;padding:.7rem 1.15rem;background:#e3b5fa;color:#1c092d;font:inherit;font-weight:750;cursor:pointer}
-@media(max-width:480px){.hero{padding:1.8rem .8rem 2.4rem}.stage{width:5.5rem}.grid{gap:.42rem}.door{min-height:4.45rem;border-radius:.65rem}main{width:calc(100% - 1.2rem)}}
+@media(max-width:480px){.hero{padding:1.8rem .8rem 2.4rem}.stage{width:5.5rem}.grid{gap:.42rem}main{width:calc(100% - 1.2rem)}}
 .hero-pet-name{display:block;margin-top:.65rem;color:#ffe497;font-size:.36em;letter-spacing:-.02em;line-height:1.2}
 .hero .signature{font-weight:700;color:#f1c1ff;margin-top:.65rem}
 #personal-message{margin:.1rem 0 .9rem;padding:.7rem .9rem;border-radius:.7rem;background:#e5bdff;color:#301646;font-weight:700}
@@ -100,40 +91,33 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   dialog[open]{animation:rise .32s ease-out both}
 }
 @media(prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}.spark{animation:none}}
-.grid{gap:clamp(.4rem,1.2vw,.85rem)}
-.door,.door:nth-child(n){min-height:0;aspect-ratio:1.03;display:grid;place-items:center;gap:0;padding:.45rem;background:linear-gradient(90deg,transparent 44%,#f8ce8152 44% 56%,transparent 56%),radial-gradient(ellipse at 50% 40%,var(--festive-wrapping,var(--wrapping-color,#643881)),#2c1547 82%);border-color:#eac78b9c}
-.door::before{inset:0;width:auto;aspect-ratio:auto;border-radius:0;background:radial-gradient(circle,#fff3db 1px,transparent 1.7px) 2px 6px/31px 28px,radial-gradient(circle,#ffe7b4 1px,transparent 1.6px) 15px 19px/43px 39px;opacity:.42}
-.gift-bow{position:absolute;z-index:1;top:.36rem;left:50%;width:.45rem;height:.45rem;translate:-50% 0;border-radius:50%;background:#ffe4a5;box-shadow:0 0 .4rem #ffe1a28c;pointer-events:none}
-.gift-bow::before,.gift-bow::after{content:"";position:absolute;top:-.12rem;width:.64rem;height:.42rem;border:2px solid #ffe4a5;border-radius:65% 48% 55% 48%;rotate:26deg;right:75%}
-.gift-bow::after{right:auto;left:75%;rotate:-26deg}
-.gift-flakes{position:absolute;inset:auto .43rem .36rem;display:flex;justify-content:space-between;pointer-events:none;color:#ffe9bc;font-size:.87rem;line-height:1;text-shadow:0 0 .4rem #28103a}
-.door.christmas .gift-flakes{color:#fff5db}
-
-.door::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(110deg,transparent 32%,#f8e6ff48 49%,transparent 65%);transform:translateX(-105%);pointer-events:none}
-.door.today,.door.christmas{border-color:#f1bfff;box-shadow:0 0 .9rem #ca8cf17a}
-.door.opened{border-color:#daa6f5}
-.door .number{display:grid;place-items:center;width:clamp(2.5rem,6vw,4rem);aspect-ratio:1;border:1px solid #ffdf9d9e;border-radius:50%;background:#241034ed;color:#fff3d5;font-size:clamp(1.3rem,4vw,2.35rem);letter-spacing:-.04em;box-shadow:0 .15rem .5rem #19092466}
-.door .icon{position:absolute;top:.38rem;right:.38rem;z-index:1;display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:#211035;color:#fff4ff;font-size:.74rem}
-.door.today .number{background:#f3c9ff;color:#2b123e}
+.grid{gap:clamp(.45rem,1.2vw,.85rem)}
+.door::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#fff8eacc,#61357545);opacity:.65;transform-origin:top;pointer-events:none}
+.door::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(31deg,#fff5e335 49%,transparent 50%) bottom left/50% 100% no-repeat,linear-gradient(-31deg,#fff5e335 49%,transparent 50%) bottom right/50% 100% no-repeat}
+.mail-seal{position:absolute;left:50%;top:61%;translate:-50% -50%;display:grid;place-items:center;width:clamp(1.15rem,2.5vw,1.7rem);aspect-ratio:1;border:1px solid #fff3cd9e;border-radius:46% 52% 45% 52%;background:var(--seal-color,#704295);color:#fff0c2;box-shadow:0 1px .25rem #45243d69;font-size:clamp(.65rem,1.4vw,.9rem);line-height:1}
+.mail-stamp{position:absolute;top:.3rem;right:.3rem;display:grid;place-items:center;width:clamp(1.45rem,3.2vw,2.2rem);aspect-ratio:1;border:2px dashed #ffeaca;border-radius:.14rem;background:var(--seal-color,#693e87);color:#fff8e7;box-shadow:0 0 0 1px var(--seal-color,#633782);transform:rotate(6deg);font-size:clamp(.8rem,2.1vw,1.22rem);font-weight:850;line-height:1}
+.door .icon{position:absolute;bottom:.24rem;right:.28rem;display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;background:#fff7ed9c;color:#512866;font-size:.67rem;line-height:1}
+.door.opened .icon{background:#dbf0dc;color:#1d523e}
+.door.today{border-color:#fff4bb;box-shadow:0 0 0 1px #f3bc68,0 0 .95rem #ffce746a}
+.door.today .mail-stamp{background:#923b68}
 #gift-character{display:grid;place-items:center;min-height:6rem;margin:0 0 .6rem;color:#ffe8ff;font-size:2.4rem}
 #gift-character[hidden]{display:none}
 #gift-character img{width:6.5rem;height:6rem;object-fit:contain;filter:drop-shadow(0 .22rem .2rem #150725a0)}
 @media(max-width:600px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .door,.door:nth-child(n){aspect-ratio:1.05}
+  .door{min-height:4.45rem}
 }
 @media(prefers-reduced-motion:no-preference){
-  .door:hover .gift-bow,.door:focus-visible .gift-bow{animation:bounce .46s ease-out}
-  .door:hover::after,.door:focus-visible::after{transform:translateX(105%);transition:transform .58s ease-out}
+  .door:hover::before,.door:focus-visible::before{animation:mail-flap .4s ease-out}
 }
-@keyframes bounce{40%{transform:translateY(-7px) rotate(-7deg) scale(1.05)}75%{transform:translateY(1px) rotate(4deg)}}
+@keyframes mail-flap{45%{transform:scaleY(.74);opacity:.38}}
 .snowfall{position:fixed;z-index:3;inset:0;overflow:hidden;pointer-events:none}
-.snowfall span{position:absolute;inset:0;background-repeat:repeat;animation:snow-drift var(--duration) linear infinite;background-size:var(--tile-width) var(--tile-height)}
-.snowfall span:nth-child(1){--tile-width:237px;--tile-height:311px;--duration:22s;opacity:.59;background-image:radial-gradient(circle at 19px 55px,#fff 1.5px,transparent 2.5px),radial-gradient(circle at 159px 211px,#f8e4ff 1.4px,transparent 2.6px),radial-gradient(circle at 103px 142px,#fff7ff 1px,transparent 2px)}
-.snowfall span:nth-child(2){--tile-width:347px;--tile-height:397px;--duration:15s;opacity:.52;animation-name:snow-drift-left;background-image:radial-gradient(circle at 55px 152px,#fff 2px,transparent 3.2px),radial-gradient(circle at 281px 333px,#f8e4ff 2px,transparent 3.3px),radial-gradient(circle at 176px 53px,#fff8ef 1.5px,transparent 2.7px)}
-.snowfall span:nth-child(3){--tile-width:179px;--tile-height:193px;--duration:32s;opacity:.45;background-image:radial-gradient(circle at 52px 23px,#fff 1px,transparent 1.7px),radial-gradient(circle at 129px 118px,#f4dcff .8px,transparent 1.6px)}
-@keyframes snow-drift{to{background-position:var(--tile-width) calc(var(--tile-height) * 3)}}
-@keyframes snow-drift-left{to{background-position:calc(var(--tile-width) * -1) calc(var(--tile-height) * 3)}}
+.snowfall span{position:absolute;inset:calc(0px - var(--tile-height)) calc(0px - var(--tile-width)) 0;background-repeat:repeat;animation:snow-drift var(--duration) linear infinite;background-size:var(--tile-width) var(--tile-height)}
+.snowfall span:nth-child(1){--tile-width:237px;--tile-height:311px;--duration:7.4s;opacity:.59;background-image:radial-gradient(circle at 19px 55px,#fff 1.5px,transparent 2.5px),radial-gradient(circle at 159px 211px,#f8e4ff 1.4px,transparent 2.6px),radial-gradient(circle at 103px 142px,#fff7ff 1px,transparent 2px)}
+.snowfall span:nth-child(2){--tile-width:347px;--tile-height:397px;--duration:5s;opacity:.52;animation-name:snow-drift-left;background-image:radial-gradient(circle at 55px 152px,#fff 2px,transparent 3.2px),radial-gradient(circle at 281px 333px,#f8e4ff 2px,transparent 3.3px),radial-gradient(circle at 176px 53px,#fff8ef 1.5px,transparent 2.7px)}
+.snowfall span:nth-child(3){--tile-width:179px;--tile-height:193px;--duration:10.7s;opacity:.45;background-image:radial-gradient(circle at 52px 23px,#fff 1px,transparent 1.7px),radial-gradient(circle at 129px 118px,#f4dcff .8px,transparent 1.6px)}
+@keyframes snow-drift{to{transform:translate(var(--tile-width),var(--tile-height))}}
+@keyframes snow-drift-left{to{transform:translate(calc(0px - var(--tile-width)),var(--tile-height))}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}}
 .holiday-lights{position:absolute;z-index:-1;inset:0 0 auto;display:flex;justify-content:space-around;height:2rem;border-top:2px solid #e8bd7e66;pointer-events:none}
 .holiday-lights span{width:.49rem;height:.8rem;border-radius:0 0 65% 65%;background:var(--light,#ffe3a0);box-shadow:0 0 .65rem var(--light,#ffe3a0);transform-origin:50% 0}
@@ -169,9 +153,10 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 .tree-light{display:block;width:.46rem;height:.46rem;border-radius:50%;background:#142d32;border:1px solid #cde3dd67}
 .tree-light[data-lit]{background:var(--bulb);border-color:#fff7dd;box-shadow:0 0 .5rem var(--bulb)}
 @media(max-width:560px){.tree-card{grid-template-columns:1fr;text-align:center}.tree-copy p{max-width:27ch;margin:.5rem auto .25rem}}
-.door.eve,.door.christmas{--festive-wrapping:#96603b;border-color:#ffda9c}
-.door.christmas{--festive-wrapping:#8d467f;box-shadow:0 0 1.1rem #f9c37475}
-.door.eve .number,.door.christmas .number{border-color:#ffe2a1;color:#ffe2a1}
+.door.eve{--festive-paper:#f6c8ad;border-color:#ffe2ad}
+.door.christmas{--festive-paper:#ffe1a8;border-color:#fff2cd;box-shadow:0 0 .95rem #f9c37475}
+.door.eve .mail-stamp,.door.eve .mail-seal{background:#9d4c5a}
+.door.christmas .mail-stamp,.door.christmas .mail-seal{background:#674079}
 .holiday-gift{margin-top:1rem;padding:1.05rem;border:1px solid #e9be817a;border-radius:.9rem;background:radial-gradient(ellipse at top,#7f493c,#361e44 75%);color:#fff6e9}
 .holiday-christmas{background:radial-gradient(ellipse at top,#7e4a82,#351b51 74%)}
 .holiday-action{padding:.6rem .85rem;border:1px solid #ffe4a6;border-radius:.6rem;background:#ffe2a5;color:#30203e;font:inherit;font-weight:800;cursor:pointer}
@@ -194,6 +179,26 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   .holiday-message:not([hidden]){animation:page-unfold .45s ease-out both}
 }
 @keyframes candle-flicker{to{transform:rotate(7deg) scale(.9,1.08);box-shadow:0 0 1.25rem .42rem #ffba5391}}
+.daily-play{display:grid;gap:.8rem;padding:1rem;border:1px solid #d8a5eb83;border-radius:.95rem;background:radial-gradient(ellipse at top,#643c82,#2b1743 72%);text-align:center}
+.daily-play h3{margin:0;font-size:1.15rem;color:#ffefcd}
+.daily-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.daily-choice button,.daily-postcard{min-height:3rem;padding:.55rem .35rem;border:1px solid #dcaaef;border-radius:.65rem;background:#623884;color:#fff5ff;font:inherit;font-weight:750;cursor:pointer}
+.daily-choice button:hover,.daily-choice button[aria-expanded="true"]{background:#8150a0}
+#daily-gold{border-color:#ffe0a1;background:#f5d79b;color:#35204b}
+#daily-gold:hover,#daily-gold[aria-expanded="true"]{background:#fff0bd}
+.daily-choice span{display:block;font-size:1.5rem;line-height:1.1}
+.daily-note{margin:0;padding:.75rem;border-radius:.6rem;background:#1c102c;color:#f8e7ff;text-align:left}
+.daily-postcard{display:grid;place-items:center;gap:.35rem;min-height:7.3rem;padding:.6rem;background:radial-gradient(ellipse at 50% 25%,#775373,#251136 76%);border-color:#edc186}
+.postcard-art{position:relative;display:grid;place-items:center;height:3.7rem;width:6rem;font-size:2.1rem;line-height:1}
+.postcard-art::before,.postcard-art::after{position:absolute;content:"✧";left:.15rem;top:.45rem;font-size:1rem;color:#ffe4a4;opacity:.25}
+.postcard-art::after{left:auto;right:.15rem;top:auto;bottom:.45rem}
+.daily-postcard[aria-expanded="true"] .postcard-art{filter:drop-shadow(0 0 .5rem #ffdca0)}
+.daily-postcard[aria-expanded="true"] .postcard-art::before,.daily-postcard[aria-expanded="true"] .postcard-art::after{opacity:1}
+.postcard-art img{width:3.65rem;height:3.65rem;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+  .daily-note:not([hidden]){animation:page-unfold .34s ease-out both}
+  .daily-postcard[aria-expanded="true"] .postcard-art{animation:pet-hop .65s ease-in-out}
+}
 </style>
 </head>
 <body>
@@ -204,7 +209,7 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   <span></span><span></span><span></span><span></span><span></span>
 </div>
 <div class="stage">
-  <img class="sol-portrait" src="sol-retrato.png" alt="Retrato de Sol, una perrita negra con marcas color café dorado" width="1254" height="1254">
+  <img class="sol-portrait" src="sol-retrato.png" alt="Retrato de Sol, una perrita negra con marcas color café dorado" width="512" height="512" decoding="async">
 </div>
 <h1>Borahae, Gissella <span class="hero-pet-name">y Sol de Jimina de Mike</span></h1>
 <p>Hice este calendario para acompañarte hasta Navidad, un día a la vez.</p>
@@ -250,7 +255,7 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   <div class="christmas-envelope" aria-hidden="true"><span>✦</span></div>
   <button class="holiday-action" type="button" aria-controls="christmas-letter" aria-expanded="false">Abrir mi carta de Navidad</button>
   <div id="christmas-letter" class="holiday-message christmas-letter" hidden>
-    <img src="sol-retrato.png" alt="Sol" width="1254" height="1254">
+    <img src="sol-retrato.png" alt="Sol" loading="lazy" width="512" height="512" decoding="async">
     <h3>Mi carta de Navidad para ti</h3>
     <p>¡Feliz Navidad, Giss! Soy Sol. Kevin me ayudó con las teclas porque, cuando intenté escribir con la patita, salieron cinco letras a la vez.</p>
     <p>Hoy tengo un plan. Tú y Kevin ponen «Motor y Motivo» y bailan un poquito. Yo vigilo desde mi rincón y, si se les cae algo rico, hago como que no vi nada… hasta que miren para otro lado.</p>
@@ -260,12 +265,27 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 </section>
 <div class="gift-details" id="gift-details" hidden>
   <button type="button" id="gift-pet" class="gift-pet" aria-label="Pedirle a Sol un mensaje" aria-controls="personal-message" aria-expanded="false">
-    <img class="gift-sol" src="sol-retrato.png" alt="" width="1254" height="1254">
+    <img class="gift-sol" src="sol-retrato.png" alt="" loading="lazy" width="512" height="512" decoding="async">
     <span class="sol-heart" aria-hidden="true">♥</span>
   </button>
   <p id="personal-message" role="status" hidden></p>
+  <section class="daily-play" aria-labelledby="daily-play-title">
+    <h3 id="daily-play-title">Dos regalitos para Giss</h3>
+    <p>¿Cuál abres primero?</p>
+    <div class="daily-choice">
+      <button type="button" id="daily-purple" aria-controls="daily-sol-note" aria-expanded="false"><span aria-hidden="true">🐾</span>Morado</button>
+      <button type="button" id="daily-gold" aria-controls="daily-kevin-note" aria-expanded="false"><span aria-hidden="true">💌</span>Dorado</button>
+    </div>
+    <p id="daily-sol-note" class="daily-note" role="status" hidden></p>
+    <p id="daily-kevin-note" class="daily-note" role="status" hidden></p>
+    <button type="button" id="daily-postcard" class="daily-postcard" aria-controls="daily-postcard-note" aria-expanded="false">
+      <span id="postcard-art" class="postcard-art" aria-hidden="true"></span>
+      <span id="postcard-action"></span>
+    </button>
+    <p id="daily-postcard-note" class="daily-note" role="status" hidden></p>
+  </section>
   <div class="gift-option">
-    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-song" aria-label="Canción del día"><span class="gift-decoration" aria-hidden="true"><img src="snoopy-navidad.png" alt="" width="44" height="44"></span></button>
+    <button type="button" class="gift-toggle" aria-expanded="false" aria-controls="gift-song" aria-label="Canción del día"><span class="gift-decoration" aria-hidden="true"><img src="snoopy-navidad.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span></button>
     <div class="gift-option-content" id="gift-song" hidden>
       <p id="song-name"></p>
       <p><a id="song-link" target="_blank" rel="noopener noreferrer">Buscar en Spotify</a></p>
@@ -297,8 +317,8 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 </dialog>
 <dialog id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
   <div class="star" aria-hidden="true">🎁</div>
-  <h2 id="welcome-title">Hola, Giss</h2>
-  <p id="welcome-message">Cada día tendrás un regalo secreto. 💜</p>
+  <h2 id="welcome-title">Hola, Giss bonita</h2>
+  <p id="welcome-message">Me encanta cómo te cae el pelo cuando inclinas la cabeza y esa sonrisita que se te escapa cuando algo te da risa. Qué linda eres, Giss. Hice este calendario pensando en ti. Cada día tendrás un regalo secreto. 💜</p>
   <form method="dialog"><button type="submit" class="close" autofocus>Ver mi calendario</button></form>
 </dialog>
 <script>
@@ -498,6 +518,84 @@ function showHolidaySurprise(day) {
     message.hidden = true
   }
 }
+const dailyKeepsakes = [
+  ["Probé esconderme bajo el árbol. Se me olvidó que la cola queda por fuera.", "Giss, tenía ganas de darte algo que pudieras abrir despacito. El primer regalito ya es tuyo."],
+  ["Hice tres vueltas antes de acostarme. La cuarta fue por puro gusto.", "Te guardé un minuto bonito en medio del día. Si quieres, pon la canción y quédate un ratito."],
+  ["Vigilé una galleta con mucha seriedad. La galleta desapareció. No tengo declaraciones.", "Hoy mi brindis imaginario es por tus ganas de reírte hasta de las cosas más bobas."],
+  ["Ensayé mi cara de inocente frente al espejo. El espejo me creyó.", "Si hoy se te antoja bailar, esta cumbia tiene permiso de sonar dos veces."],
+  ["Mi cama estaba bien. Tu buzo encima de la silla estaba mejor.", "Me gusta imaginarte eligiendo qué regalito abrir primero. Yo seguramente abriría el morado."],
+  ["Hoy llevé mi juguete a la puerta. Si alguien pregunta, fue una invitación formal.", "Si tienes un minuto libre, ojalá lo uses en algo que te guste a ti."],
+  ["Escuché una bolsa y llegué antes que el sonido.", "Te mando un abrazo de esos que no necesitan una ocasión especial."],
+  ["Moví la cola con tanta emoción que me asustó mi propia cola.", "Si algo hoy te hizo decir «qué loco», guárdamelo para cuando hablemos."],
+  ["Puse una patita en tu zapato. Ahora es un zapato oficialmente bendecido por Sol.", "Hoy te dejo este papelito dorado con ganas de verte sonreír."],
+  ["Perseguí un copo. Se deshizo antes de que pudiera presumirte mi victoria.", "Me encantaría saber cuál canción del calendario te hizo mover primero los pies."],
+  ["Alguien dijo paseo muy bajito. Igual lo escuché.", "Si hoy sales a caminar, busca una luz navideña que te guste. Yo elegiría la más morada."],
+  ["Me senté para pedir un premio. Luego me senté otra vez, por si la primera no contaba.", "Me debes una recomendación de cumbia cuando encuentres una que te guste más que las mías."],
+  ["Hoy cuidé la puerta por cinco minutos. Después me dio sueño. Cumplí mi turno.", "Ojalá este regalito te acompañe en ese ratito del día en que por fin puedes bajar el ritmo."],
+  ["Si hoy te sentaste en el sofá, avísame. Voy a llegar con la excusa de que tengo frío.", "Giss, hoy te propongo un plan chiquito: pon una canción, sírvete algo rico y tómate un minuto para ti."],
+  ["Escuché papel de regalo. Pensé que era para mí. Sigo pensando lo mismo.", "Ya pasamos la mitad. Me alegra que todavía nos queden unos cuantos regalitos."],
+  ["Dejé mi juguete junto al arbolito. Es mi aporte a la decoración.", "Hoy te aparté un rinconcito de diciembre con tu nombre."],
+  ["Le ladré a mi reflejo. Luego decidimos hacernos amigas.", "Cuando puedas, cuéntame qué detalle de estos días te gustaría repetir."],
+  ["Me escondí detrás de una cortina. Nadie me veía, excepto por las cuatro patas.", "Si pudiera mandarte algo por esta pantalla, hoy sería una taza calentita."],
+  ["Me acurruqué bien chiquitita para dejarte espacio. Bueno, más o menos.", "Giss, a veces el mejor plan es quedarnos conversando hasta que se nos vaya la hora."],
+  ["Puse cara de sueño para que me acariciaras. Luego sí me quedé dormida.", "Hoy guardé un deseo pequeño: que alguien te haga reír cuando menos lo esperes."],
+  ["Vi mis huellitas en el piso. Estoy considerando firmar con las cuatro patas.", "Ya casi es Navidad. Si te encuentras un minuto bonito, celébralo aunque nadie más lo vea."],
+  ["Oí música y me puse a dar vueltas. No prometo ningún ritmo.", "Si hoy bailas, imagíname intentando seguir tus pasos. Seguro empiezo por el lado equivocado."],
+  ["Ensayé cómo saludar en Nochebuena. Me salen mejor los lengüetazos que las palabras.", "Mañana, cuando veas la velita, guarda un deseo de esos que solo tú conoces."],
+  ["Mi plan de Nochebuena es sentarme a tu lado. Si hay una cobijita, mejor.", "Te mando un abrazo de Nochebuena. Deja un espacio junto a ti para Sol."],
+  ["Feliz Navidad, Giss. Si Kevin pregunta quién abrió el papel primero, dile que fue el viento.", "Feliz Navidad, Giss. Te dejé un sobre aparte. Sol insiste en que lo abras antes de que se le arrugue la huellita."] 
+]
+const postcardScenes = [
+  { icon: '🎄', action: 'Enciende la postal', note: 'Que hoy se te encienda una sonrisa tan fácil como este arbolito.' },
+  { icon: '✦', action: 'Atrapa la estrella', note: 'Piensa en un deseo cortito. Esta estrella te lo guarda.' },
+  { icon: '✉', action: 'Abre la postal de Sol', note: '¡Aquí estoy! Te dejo una huellita para que te acuerdes de mí. 🐾' },
+  { icon: '🔔', action: 'Toca la campanita', note: '¡Tilín! Esta postal anuncia que es buen momento para poner una cumbia.' }
+]
+const postcardArt = document.querySelector('#postcard-art')
+const postcardAction = document.querySelector('#postcard-action')
+const keepsakeControls = ['daily-purple', 'daily-gold', 'daily-postcard'].map(id => {
+  const button = document.getElementById(id)
+  const note = document.getElementById(button.getAttribute('aria-controls'))
+  button.addEventListener('click', () => {
+    if (keepsakeDay === undefined || !giftAvailable(keepsakeDay, localDate())) return
+    note.hidden = !note.hidden
+    button.setAttribute('aria-expanded', String(!note.hidden))
+    if (id === 'daily-postcard') {
+      drawPostcard(!note.hidden)
+      postcardAction.textContent = note.hidden ? keepsakeScene.action : 'Cerrar la postal'
+    }
+  })
+  return { button, note }
+})
+let keepsakeDay
+let keepsakeScene
+
+function drawPostcard(open) {
+  postcardArt.textContent = keepsakeScene.icon
+  if (!open || keepsakeScene.icon !== '✉') return
+  const portrait = document.createElement('img')
+  portrait.src = 'sol-retrato.png'
+  portrait.alt = ''
+  portrait.decoding = 'async'
+  postcardArt.replaceChildren(portrait)
+}
+
+function showDailyKeepsakes(day) {
+  keepsakeDay = day
+  keepsakeControls.forEach(({ button, note }) => {
+    button.setAttribute('aria-expanded', 'false')
+    note.hidden = true
+    note.textContent = ''
+  })
+  if (day === undefined) return
+  const [solNote, kevinNote] = dailyKeepsakes[day - 1]
+  keepsakeScene = postcardScenes[(day - 1) % postcardScenes.length]
+  keepsakeControls[0].note.textContent = 'Sol · ' + solNote
+  keepsakeControls[1].note.textContent = 'Kevin · ' + kevinNote
+  keepsakeControls[2].note.textContent = keepsakeScene.note
+  postcardAction.textContent = keepsakeScene.action
+  drawPostcard(false)
+}
 const detailsPanel = document.querySelector('#gift-details')
 const beautyTipTitle = document.querySelector('#gift-beauty-title')
 const beautyTip = document.querySelector('#gift-beauty')
@@ -610,6 +708,7 @@ function showGiftCharacter(day) {
   if (motionPreference.matches) return
   const art = document.createElement('img')
   art.alt = name + ' de BT21'
+  art.decoding = 'async'
   art.addEventListener('load', () => {
     if (fallback.parentElement !== giftCharacter) return
     giftCharacter.replaceChildren(art)
@@ -621,15 +720,26 @@ function showGiftCharacter(day) {
 }
 motionPreference.addEventListener('change', () => showGiftCharacter(characterDay))
 dialog.addEventListener('close', () => showGiftCharacter(undefined))
-const wrappingColors = ['#734a91', '#85405f', '#415681', '#5b488e']
+const letterColors = [
+  ['#c3a5ee', '#653890'],
+  ['#f4a3b3', '#9c304d'],
+  ['#91c9e8', '#275c82'],
+  ['#99d2b4', '#2b654f'],
+  ['#efb47f', '#8d4931'],
+  ['#e2a8dc', '#853d7b'],
+  ['#eed080', '#78552a'],
+  ['#a3d6d2', '#2f676c']
+]
 const doors = surprises.map((_, index) => {
   const day = index + 1
   const door = document.createElement('button')
   door.type = 'button'
   door.style.setProperty('--position', index)
-  door.style.setProperty('--wrapping-color', wrappingColors[index % wrappingColors.length])
-  door.innerHTML = '<span class="gift-bow" aria-hidden="true"></span><span class="gift-flakes" aria-hidden="true"><span>❄</span><span>✦</span></span><span class="number"></span><span class="icon" aria-hidden="true"></span>'
-  door.querySelector('.number').textContent = String(day)
+  const [paper, seal] = letterColors[index % letterColors.length]
+  door.style.setProperty('--letter-paper', paper)
+  door.style.setProperty('--seal-color', seal)
+  door.innerHTML = '<span class="mail-seal" aria-hidden="true">✦</span><span class="mail-stamp" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span>'
+  door.querySelector('.mail-stamp').textContent = String(day)
   door.addEventListener('click', () => reveal(day))
   calendar.append(door)
   return door
@@ -703,13 +813,14 @@ function reveal(day) {
   pet.setAttribute('aria-expanded', 'false')
   showGiftCharacter(locked ? undefined : day)
   showHolidaySurprise(locked ? undefined : day)
+  showDailyKeepsakes(locked ? undefined : day)
   showGiftDetails(day, locked)
   const firstOpening = !locked && !opened.has(day)
   if (firstOpening) {
     opened.add(day)
     try { localStorage.setItem(storageKey, JSON.stringify([...opened])) } catch {}
   }
-  render()
+  if (firstOpening || date !== renderedDate) render()
   dialog.classList.toggle('gift-opening', !locked)
   dialog.showModal()
   dialog.scrollTop = 0
@@ -720,20 +831,45 @@ function refreshDate() {
   if (dialog.open) dialog.close()
   render()
 }
-render()
-setInterval(refreshDate, 1000)
-document.addEventListener('visibilitychange', refreshDate)
-
-const welcomeDialog = document.querySelector('#welcome-dialog')
-const welcomeKey = storageKey + '-welcome-seen'
-let welcomeSeen = false
-try { welcomeSeen = localStorage.getItem(welcomeKey) === 'yes' } catch {}
-if (!welcomeSeen) {
-  welcomeDialog.addEventListener('close', () => {
-    try { localStorage.setItem(welcomeKey, 'yes') } catch {}
-  }, { once: true })
-  welcomeDialog.showModal()
+let refreshTimer
+function scheduleDateRefresh() {
+  clearTimeout(refreshTimer)
+  if (document.hidden) return
+  refreshDate()
+  const nextMinute = 60000 - (Date.now() % 60000)
+  refreshTimer = setTimeout(scheduleDateRefresh, nextMinute + 30)
 }
+render()
+scheduleDateRefresh()
+document.addEventListener('visibilitychange', scheduleDateRefresh)
+
+const welcomeMessages = [
+  "Me encanta cómo te cae el pelo cuando inclinas la cabeza y esa sonrisita que se te escapa cuando algo te da risa.",
+  "Qué lindo se te ve el pelo cuando lo llevas suelto, Giss. Aunque haya un mechoncito rebelde, ése también me gusta.",
+  "Me gusta esa sonrisa que intentas esconder cuando algo te da risa. Se te nota igual, y a mí también me dan ganas de reír.",
+  "Giss, tienes una mirada tan bonita que, si estuviéramos conversando, por mirarte se me olvidaría lo que iba a decir.",
+  "Ojalá pudiera decirte esto en persona: hoy estás preciosa. Y sí, cuenta aunque hayas abierto el calendario en pijama.",
+  "Si hoy te recogiste el pelo a la carrera, seguro quedó ese mechoncito suelto que te enmarca la cara. Es de mis detalles favoritos.",
+  "Giss, tus ojos se ven especialmente bonitos cuando cuentas algo que te emociona. Me gusta verte iluminarte así.",
+  "Hola, preciosa. Si te miras al espejo hoy, imagina que estoy detrás diciéndote bajito lo linda que te ves.",
+  "Si hoy te arreglaste el pelo, seguro te quedó lindo. Y si el viento ya decidió cómo peinarte, también me encantaría verte.",
+  "Hay algo en tu cara justo antes de soltar una carcajada que me hace sonreír a mí primero.",
+  "Me gusta imaginarte abriendo esto con tu pelo como esté y esa cara de curiosidad preguntándose qué toque hoy.",
+  "Qué bonita te ves cuando estás distraída, Giss. Ojalá hoy tengas un ratito para escuchar música y sonreír sin darte cuenta."
+]
+const welcomeDialog = document.querySelector('#welcome-dialog')
+const welcomeKey = storageKey + '-welcome-next'
+let welcomeIndex = Math.floor(Math.random() * welcomeMessages.length)
+try {
+  const savedWelcomeIndex = localStorage.getItem(welcomeKey)
+  const savedIndex = Number(savedWelcomeIndex)
+  if (savedWelcomeIndex !== null && Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < welcomeMessages.length) {
+    welcomeIndex = savedIndex
+  }
+  localStorage.setItem(welcomeKey, String((welcomeIndex + 1) % welcomeMessages.length))
+} catch {}
+document.querySelector('#welcome-message').textContent = welcomeMessages[welcomeIndex] + ' Cada día tendrás un regalo secreto. 💜'
+welcomeDialog.showModal()
 </script>
 </body>
 </html>
