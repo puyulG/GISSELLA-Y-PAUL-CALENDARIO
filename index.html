@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#211038">
-<title>El diablo sabe más por diablo que por diablo · Calendario de Adviento</title>
+<title>El diablo sabe más por diablo que por diablo · Jinx · Calendario de Adviento</title>
 <style>
 :root{color-scheme:dark;--ink:#f9efff;--muted:#dac5ed;--glow:#edb8ff;--stage:#190d29}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 32%,#341954,transparent 65%),#100819;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 32%,#302646,transparent 65%),#10101a;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
 h1,h2,p{margin:0}
-.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:2.3rem 1rem 3.25rem;background:radial-gradient(ellipse at 50% 18%,#773daa70,transparent 55%),linear-gradient(125deg,#311447,#160a28 60%,#37124b);border-bottom:1px solid #b56ed362}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:2.3rem 1rem 3.25rem;background:radial-gradient(ellipse at 50% 18%,#712c5870,transparent 60%),linear-gradient(125deg,#212943,#10111c 60%,#401f37);border-bottom:1px solid #b56ed362}
 .hero::before{position:absolute;z-index:-1;inset:0;content:"";background:radial-gradient(circle,#e4bbfd 1px,transparent 2px) 14px 12px/91px 69px,radial-gradient(circle,#ee8dff 1px,transparent 2px) 29px 5px/137px 111px;opacity:.4}
-.stage{display:grid;place-items:center;width:7.4rem;aspect-ratio:1;margin:0 auto 1.1rem;border-radius:50%;border:1px solid #edb8ff85;background:repeating-radial-gradient(circle,#c591f921 0 1px,transparent 2px 7px),#241138;box-shadow:0 0 2.75rem #c47df26b,inset 0 0 1.3rem #b879f35c;transform:rotate(-9deg)}
 
 h1{max-width:19ch;font-size:clamp(2.1rem,6vw,4.4rem);font-weight:850;line-height:1.02;letter-spacing:-.055em;margin:.65rem auto 1rem;text-wrap:balance}
 .hero p:last-child{color:var(--muted)}
@@ -33,7 +32,7 @@ dialog .star{color:var(--glow);font-size:2.15rem;line-height:1;margin-bottom:.85
 dialog h2{margin:.6rem 0 .8rem;font-size:1.85rem}
 #date{color:var(--glow);font-weight:700;font-size:.9rem}
 .close{margin-top:1.25rem;border:0;border-radius:.5rem;padding:.7rem 1.15rem;background:#e3b5fa;color:#1c092d;font:inherit;font-weight:750;cursor:pointer}
-@media(max-width:480px){.hero{padding:1.8rem .8rem 2.4rem}.stage{width:5.5rem}.grid{gap:.42rem}main{width:calc(100% - 1.2rem)}}
+@media(max-width:480px){.hero{padding:1.8rem .8rem 2.4rem}.grid{gap:.42rem}main{width:calc(100% - 1.2rem)}}
 .hero-pet-name{display:block;margin-top:.65rem;color:#ffe497;font-size:.36em;letter-spacing:-.02em;line-height:1.2}
 .hero .signature{font-weight:700;color:#f1c1ff;margin-top:.65rem}
 #personal-message{margin:.1rem 0 .9rem;padding:.7rem .9rem;border-radius:.7rem;background:#e5bdff;color:#301646;font-weight:700}
@@ -65,8 +64,6 @@ dialog h2{margin:.6rem 0 .8rem;font-size:1.85rem}
 .gift-pet{display:flex;align-items:center;justify-content:center;gap:.8rem;width:100%;padding:.65rem .85rem;border:1px solid #e4a3f8;border-radius:.75rem;background:linear-gradient(120deg,#e2b6fa,#bf9bf5);color:#291342;font:inherit;text-align:left;cursor:pointer}
 .gift-pet:hover{background:#ecd0fc}
 .gift-sol{flex:0 0 5.25rem;width:5.25rem;height:5.25rem;object-fit:contain;border-radius:.65rem;background:radial-gradient(ellipse,#fff7e8,#f5dcff);transform-origin:50% 85%}
-.hero .stage{width:clamp(7.5rem,21vw,11rem);transform:none;background:radial-gradient(circle at 49% 45%,#f8d697,#c287d5 70%);margin-bottom:1.25rem}
-.sol-portrait{display:block;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 .3rem .3rem #32134a60)}
 @media(prefers-reduced-motion:no-preference){
   .gift-pet:hover .gift-sol{animation:pet-hop .7s ease-in-out}
 }
@@ -82,7 +79,6 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 @keyframes glow{50%{opacity:.85;scale:1.035}}
 @media(prefers-reduced-motion:no-preference){
   .hero::before{animation:glow 2s ease-in-out 2}
-  .stage{animation:pulse 1.35s ease-in-out 3}
   .hero h1,.hero p{animation:rise .65s ease-out both}
   .hero .signature{animation-delay:.15s}
   .door{animation:rise .42s ease-out both;animation-delay:calc(var(--position) * 22ms)}
@@ -109,9 +105,9 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 }
 @media(prefers-reduced-motion:no-preference){
   .door:hover::before,.door:focus-visible::before{animation:mail-flap .4s ease-out}
-  .door:hover .mail-seal,.door:focus-visible .mail-seal{animation:skate-glide .48s ease-in-out}
+  .door:hover .mail-seal,.door:focus-visible .mail-seal{animation:glove-swing .48s ease-in-out}
 }
-@keyframes skate-glide{40%{transform:translateX(.35rem) rotate(-12deg)}75%{transform:translateX(-.15rem) rotate(7deg)}}
+@keyframes glove-swing{40%{transform:translateX(.35rem) rotate(-12deg)}75%{transform:translateX(-.15rem) rotate(7deg)}}
 @keyframes mail-flap{45%{transform:scaleY(.74);opacity:.38}}
 .snowfall{position:fixed;z-index:3;inset:0;overflow:hidden;pointer-events:none}
 .snowfall span{position:absolute;inset:calc(0px - var(--tile-height)) calc(0px - var(--tile-width)) 0;background-repeat:repeat;animation:snow-drift var(--duration) linear infinite;background-size:var(--tile-width) var(--tile-height)}
@@ -143,8 +139,10 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
 @keyframes character-arrival{from{opacity:0;transform:translateY(.55rem) scale(.86)}72%{opacity:1;transform:scale(1.045)}to{opacity:1;transform:scale(1)}}
 @keyframes page-unfold{from{opacity:0;transform:translateY(-.25rem) scale(.97)}to{opacity:1;transform:none}}
 @keyframes sol-heart-rise{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:translate(.25rem,-.5rem) rotate(10deg)}100%{opacity:0;transform:translate(.85rem,-2.7rem) rotate(20deg) scale(1.2)}}
-.luna-christmas{width:min(100%,19.5rem);margin:.85rem auto 0;overflow:hidden;border:1px solid #d4a4ed85;border-radius:1rem;background:#3a2255;box-shadow:0 .65rem 1.6rem #12072066}
-.luna-christmas img{display:block;width:100%;height:auto}
+.jinx-portrait{width:min(100%,19.5rem);margin:.85rem auto 0;overflow:hidden;border:1px solid #d4a4ed85;border-radius:1rem;background:#3a2255;box-shadow:0 .65rem 1.6rem #12072066}
+.jinx-portrait img{display:block;width:100%;height:auto}
+.hero-portrait{width:min(100%,34rem);margin:0 auto 1.25rem;border-color:#dfab9c88;background:#252338}
+.paul-dedication{margin:.6rem auto 0;color:#ffe2ac;font-weight:750}
 .welcome-extra{margin-top:.75rem}
 .welcome-extra a{color:#f9d6ff;text-underline-offset:.18em}
 .door.eve{--festive-paper:#f6c8ad;border-color:#ffe2ad}
@@ -202,11 +200,12 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   <span></span><span></span><span></span><span></span><span></span><span></span>
   <span></span><span></span><span></span><span></span><span></span>
 </div>
-<div class="stage">
-  <img class="sol-portrait" src="sol-retrato.png" alt="Retrato de Sol, una perrita negra con marcas color café dorado" width="512" height="512" decoding="async">
-</div>
+<figure class="jinx-portrait hero-portrait">
+  <img src="jinx-navidad.jpg" alt="Kim Dan y Joo Jaekyung celebran la Navidad con Sol y Frijolito" width="1200" height="800" decoding="async">
+</figure>
 <h1>El diablo sabe más por diablo que por diablo <span class="hero-pet-name">Sol de Jimina de Mike</span></h1>
 <p>Hice este calendario para acompañarte hasta Navidad, un día a la vez.</p>
+<p class="paul-dedication">Giss, recuerda que Paul te ama mucho. 💜</p>
 <p class="signature">De parte de Kevin <span aria-hidden="true">💜</span></p>
 </header>
 <main>
@@ -304,8 +303,8 @@ dialog{max-height:calc(100% - 2rem);overflow:auto}
   <div class="star" aria-hidden="true">🎁</div>
   <h2 id="welcome-title">Hola, Giss bonita</h2>
   <p id="welcome-message">Me encanta cómo te cae el pelo cuando inclinas la cabeza y esa sonrisita que se te escapa cuando algo te da risa. Qué linda eres, Giss. Hice este calendario pensando en ti. Cada día tendrás un regalo secreto. 💜</p>
-  <figure class="luna-christmas">
-    <img src="soy-luna-navidad.jpg" alt="Luna Valente patina con su camiseta de mandarina junto a Sol y Frijolito, que llevan gorritos navideños" width="1200" height="800" decoding="async">
+  <figure class="jinx-portrait">
+    <img src="jinx-navidad.jpg" alt="Kim Dan y Joo Jaekyung junto a Sol y Frijolito con gorritos navideños" width="1200" height="800" decoding="async">
   </figure>
   <p class="welcome-extra" id="welcome-novela">Si hoy te apetece ver una novela, regálate un ratito con <a href="https://record.r7.com/os-dez-mandamentos/" target="_blank" rel="noopener noreferrer">Los Diez Mandamientos</a>.</p>
   <form method="dialog"><button type="submit" class="close" autofocus>Ver mi calendario</button></form>
@@ -708,14 +707,14 @@ function showGiftCharacter(day) {
 motionPreference.addEventListener('change', () => showGiftCharacter(characterDay))
 dialog.addEventListener('close', () => showGiftCharacter(undefined))
 const letterColors = [
-  ['#be91ff', '#5f238e'],
-  ['#ff80b8', '#941652'],
-  ['#6bdbea', '#125b80'],
-  ['#c8ef68', '#43601c'],
-  ['#ffab67', '#963d31'],
-  ['#ff8bea', '#872779'],
-  ['#ffdf59', '#78501d'],
-  ['#79b8ff', '#2d4a9a']
+  ['#a9b5dd', '#283d69'],
+  ['#daa0a7', '#772c42'],
+  ['#bfc6d5', '#414b62'],
+  ['#c3a7d2', '#543769'],
+  ['#d6b58d', '#71412e'],
+  ['#a6b7cd', '#374b68'],
+  ['#e3bac6', '#74314f'],
+  ['#b9bacd', '#443f62']
 ]
 const doors = surprises.map((_, index) => {
   const day = index + 1
@@ -725,7 +724,7 @@ const doors = surprises.map((_, index) => {
   const [paper, seal] = letterColors[index % letterColors.length]
   door.style.setProperty('--letter-paper', paper)
   door.style.setProperty('--seal-color', seal)
-  door.innerHTML = '<span class="mail-seal" aria-hidden="true">🛼</span><span class="mail-stars" aria-hidden="true">✦ ✧</span><span class="mail-stamp" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span>'
+  door.innerHTML = '<span class="mail-seal" aria-hidden="true">🥊</span><span class="mail-stars" aria-hidden="true">✦ ✧</span><span class="mail-stamp" aria-hidden="true"></span><span class="icon" aria-hidden="true"></span>'
   door.querySelector('.mail-stamp').textContent = String(day)
   door.addEventListener('click', () => reveal(day))
   calendar.append(door)
